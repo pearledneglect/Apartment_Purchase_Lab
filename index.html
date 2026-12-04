@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Ankauf">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#F2F2F7">
 <title>BlackOak Wohnungsankauf-Rechner</title>
 <link rel="icon" type="image/png" href="BOS_Logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ankauf-Rechner">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
@@ -293,6 +295,33 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
 .tb-brand{align-self:center;line-height:1;height:38px;display:flex;align-items:flex-end;padding-bottom:1px}
 .brand{align-items:flex-end;line-height:1}
 .brand img{margin-bottom:-1px}
+.toolbar{height:48px}
+.tb-logo{width:30px;height:30px;border-radius:8px}
+.tb-brand{font-size:15px;height:30px}
+.hero h1{font-size:28px}
+.brand{font-size:13px}
+.brand img{width:22px;height:22px;border-radius:6px}
+@media (min-width:900px){.toolbar{height:52px}.side{top:52px;height:calc(100vh - 52px)}.layout{min-height:calc(100vh - 52px)}.tb-brand{font-size:14px}.hero h1{font-size:24px}}
+/* Tablet hochkant: Handy-Aufbau, aber mittig und nicht ueber die ganze Breite gezogen */
+@media (min-width:600px) and (max-width:899px){
+  .hero,.side,.rest{max-width:680px;margin-inline:auto}
+  .toolbar{padding-left:max(16px,calc((100% - 680px)/2 + 16px));padding-right:max(16px,calc((100% - 680px)/2 + 16px))}
+  .bbar{left:50%;right:auto;width:min(648px,calc(100% - 24px));transform:translateX(-50%)}
+  .hero h1{font-size:32px}
+}
+/* Sehr kleine Handys */
+@media (max-width:359px){
+  .hero h1{font-size:24px}
+  .tb-brand{font-size:13px}
+  .pill-select select{font-size:13px;padding:0 24px 0 10px}
+  .toolbar{gap:8px}
+  .chip{font-size:12.5px}
+  .deal-row .field input{font-size:26px}
+  .bbar{padding:10px 10px 10px 14px;column-gap:10px}
+  .bbar .cta{width:46px;height:46px}
+}
+/* Grosse Bildschirme: Inhalt nicht endlos breit */
+@media (min-width:1500px){.hero,.rest{max-width:1240px}}
 </style>
 </head>
 <body>
@@ -862,8 +891,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     }).catch(function(){});
   }else{$('xrow').hidden=false;}
   applyLang();
+  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){});}
 })();
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
