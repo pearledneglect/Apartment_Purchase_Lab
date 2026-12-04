@@ -5,19 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>BlackOak Wohnungsankauf-Rechner</title>
-<link rel="icon" type="image/png" href="BOS_Logo.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ankauf-Rechner">
+<meta name="apple-mobile-web-app-title" content="Purchase Lab">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="BlackOak Solutions GmbH · Wohnungsankauf-Rechner">
+
+<meta name="theme-color" content="#FDFEFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#091128" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:"Anton";src:url("fonts/Anton-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("fonts/Montserrat-var.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+</style>
 <style>
 /* Layout wie Commission Studio: iPhone = gruppierte Listen unter grossem Titel, Ergebniskarte oben, schwebende Leiste unten.
    Mac (ab 900px) = Toolbar, Seitenleiste mit den Eingaben, Ergebnis rechts. */
@@ -343,12 +349,143 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
 .hero .sub{margin-top:10px;margin-bottom:20px}
 @media (min-width:900px){.toolbar{height:72px}.side{top:72px;height:calc(100vh - 72px)}.layout{min-height:calc(100vh - 72px)}.hero{padding-top:30px}}
 </style>
+<style>
+/* ===== Website-Design Helix V9 Void, wie Commission Lab ("wenig Dunkel") =====
+   Helle Kopfzeile und Eroeffnung, nur die Ergebnis-Karte ist Void; Eingaben auf Cotton Ball, Ergebnisse auf Polar Snow; Fusszeile Void.
+   Gold nur auf Void als feine Linie und kleine Beschriftung. Logo nur auf hellem Grund. Anton, Playfair Display, Montserrat. */
+:root{
+  --gold:#C6A86B;--display:"Anton","Arial Narrow",Impact,sans-serif;--serif:"Playfair Display",Georgia,serif;
+  --bg:#FDFEFD;--card:#FDFEFD;--side:#F1F7FD;--field:#FDFEFD;--raised:#FDFEFD;
+  --label:#091128;--label2:#626775;--label3:rgba(9,17,40,.32);--sep:rgba(9,17,40,.13);--fill:#E4ECF6;--fill2:rgba(9,17,40,.16);--seg:#FDFEFD;
+  --tint:#091128;--tint-soft:rgba(9,17,40,.08);--on-tint:#F2F3F3;--bar:#FDFEFD;--glass:#FDFEFD;--glass-edge:rgba(9,17,40,.12);--float-shadow:0 10px 30px rgba(9,17,40,.14);
+  --hero:#091128;--hero2:#091128;--hero-fg:#F2F3F3;--hero-fg2:rgba(242,243,243,.62);--hero-sep:rgba(242,243,243,.12);--hero-edge:transparent;--hero-track:rgba(242,243,243,.05);
+  --i-blue:#091128;--i-orange:#091128;--i-green:#091128;--i-indigo:#091128;--i-gray:#626775;--i-fg:#F1F7FD;
+  --shadow:none;--radius:4px;--font:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--num-font:"Montserrat",-apple-system,sans-serif;
+  --topbar:#FDFEFD;--top-fg:#091128;--top-quiet:#5D6271;--top-chip:#F1F7FD;--restlist:#F1F7FD;--sidelist:#FDFEFD;--chipbg:#E4ECF6;--uline:rgba(9,17,40,.3);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E162D;--card:#1C2339;--side:#1C2339;--field:#121A30;--raised:#1C2339;
+  --label:#F2F3F3;--label2:rgba(242,243,243,.62);--label3:rgba(242,243,243,.3);--sep:rgba(242,243,243,.12);--fill:#121A30;--fill2:rgba(242,243,243,.14);--seg:#1C2339;
+  --tint:#F1F7FD;--tint-soft:rgba(241,247,253,.12);--on-tint:#091128;--bar:#091128;--glass:#091128;--glass-edge:rgba(242,243,243,.08);--float-shadow:0 14px 36px rgba(0,0,0,.5);
+  --i-blue:#F1F7FD;--i-orange:#F1F7FD;--i-green:#F1F7FD;--i-indigo:#F1F7FD;--i-gray:#F1F7FD;--i-fg:#091128;
+  --topbar:#091128;--top-fg:#F2F3F3;--top-quiet:#C6A86B;--top-chip:#121A30;--restlist:#1C2339;--sidelist:#0E162D;--chipbg:#121A30;--uline:rgba(242,243,243,.3);color-scheme:dark;}
+  :root:not([data-theme="light"]) .tb-logo{display:none}}
+:root[data-theme="dark"]{
+  --bg:#0E162D;--card:#1C2339;--side:#1C2339;--field:#121A30;--raised:#1C2339;
+  --label:#F2F3F3;--label2:rgba(242,243,243,.62);--label3:rgba(242,243,243,.3);--sep:rgba(242,243,243,.12);--fill:#121A30;--fill2:rgba(242,243,243,.14);--seg:#1C2339;
+  --tint:#F1F7FD;--tint-soft:rgba(241,247,253,.12);--on-tint:#091128;--bar:#091128;--glass:#091128;--glass-edge:rgba(242,243,243,.08);--float-shadow:0 14px 36px rgba(0,0,0,.5);
+  --i-blue:#F1F7FD;--i-orange:#F1F7FD;--i-green:#F1F7FD;--i-indigo:#F1F7FD;--i-gray:#F1F7FD;--i-fg:#091128;
+  --topbar:#091128;--top-fg:#F2F3F3;--top-quiet:#C6A86B;--top-chip:#121A30;--restlist:#1C2339;--sidelist:#0E162D;--chipbg:#121A30;--uline:rgba(242,243,243,.3);color-scheme:dark}
+:root[data-theme="dark"] .tb-logo{display:none}
+body{letter-spacing:0;padding-bottom:0!important}
+/* Kopfzeile */
+.toolbar,.toolbar.scrolled{background:var(--topbar);color:var(--top-fg);border-bottom:1px solid var(--sep);-webkit-backdrop-filter:none;backdrop-filter:none}
+body::before{background:var(--topbar)}
+.tb-logo{box-shadow:none}
+.tb-brand small{color:var(--top-quiet);font-weight:600;letter-spacing:.18em}
+.tb-brand b{color:var(--top-fg);font-weight:400;letter-spacing:0}
+.w1{font-weight:600}
+.pill-select select{background:var(--top-chip);color:var(--top-fg);box-shadow:none;border-radius:2px;font:600 12px var(--font);letter-spacing:.12em;text-transform:uppercase}
+.pill-select svg{color:var(--top-fg)}
+.tb-btn{background:var(--top-chip);color:var(--top-fg);box-shadow:none;border-radius:2px;font:600 11px var(--font);letter-spacing:.12em;text-transform:uppercase;height:30px;padding:0 13px}
+.tb-btn:hover{background:var(--fill)}
+.tb-btn.primary{background:var(--tint);color:var(--on-tint)}
+/* Eroeffnung: hell, Anton-Titel, Playfair-Leittext */
+.hero{background:var(--bg);padding-top:30px;padding-bottom:34px}
+.hero h1{font:400 52px/1 var(--display);letter-spacing:.005em;text-transform:uppercase;color:var(--label)}
+.hero .sub{font:400 18px/1.45 var(--serif);color:var(--label2);max-width:34em;margin:16px 0 26px}
+.seg2{border-radius:3px;background:var(--chipbg);margin-bottom:18px}
+.seg2 button{border-radius:2px;font:600 12px var(--font);letter-spacing:.12em;text-transform:uppercase;min-height:38px}
+.seg2 button[aria-checked=true]{background:var(--tint);color:var(--on-tint);box-shadow:none}
+/* Ergebnis-Karte: das eine dunkle Element */
+.hcard{background:#091128;border-radius:0;box-shadow:none;border-top:1px solid var(--gold);padding:20px 20px 22px}
+.brand{font:400 14px/1 var(--font);letter-spacing:0;color:#F2F3F3}
+.mode-badge{background:transparent;border:1px solid rgba(242,243,243,.24);border-radius:2px;color:#F2F3F3;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.proj{background:rgba(242,243,243,.05);border-radius:2px}
+.hcard .k{color:var(--gold);font:600 12px var(--font);letter-spacing:.16em;text-transform:uppercase;margin-top:22px}
+.hcard .big{font:400 clamp(46px,14vw,64px)/1 var(--display);letter-spacing:.01em;margin-top:10px}
+.hcard .big .cents{font:500 .32em var(--font);letter-spacing:0;color:rgba(242,243,243,.5);opacity:1;margin-inline-start:4px}
+.hstats{background:transparent;border-radius:0;border-top:1px solid rgba(242,243,243,.12);border-bottom:1px solid rgba(242,243,243,.12);padding:0;margin-top:20px}
+.hstats b{font:600 17px var(--font)}
+.xbtn{background:transparent;color:var(--label);box-shadow:inset 0 0 0 1px var(--uline);border-radius:2px;font:600 12px var(--font);letter-spacing:.14em;text-transform:uppercase}
+.xbtn:hover{background:var(--tint);color:var(--on-tint)}
+/* Abschnitte: Eingaben getoent, Ergebnisse weiss; roemisch gezaehlt */
+.layout{counter-reset:sec}
+.side{background:var(--side);padding-top:34px;padding-bottom:30px}
+.rest{background:var(--bg);padding-top:34px;padding-bottom:40px}
+.group-h{font:600 12px var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--label2);padding-bottom:10px}
+.group-h>span:first-child::before{counter-increment:sec;content:counter(sec,upper-roman) "\00a0\00a0\00a0";color:var(--label)}
+.group-h .tools{font:600 11px var(--font);letter-spacing:.06em;text-transform:none;color:var(--label)}
+.list{border-radius:4px;box-shadow:0 0 0 1px rgba(9,17,40,.08)}
+.side .list{background:var(--sidelist)}
+.rest .list,.chartbox{background:var(--restlist);box-shadow:none;border-radius:4px}
+.ico{border-radius:2px}
+.lblw .t{font-weight:500}
+.foot{font-size:13px;line-height:1.55}
+.field input{font-weight:600;color:var(--label)}
+.field input:focus{color:var(--label)}
+.round-btn,.stepper,.stepper button:first-child,.stepper button:last-child{border-radius:2px}
+.chips{background:transparent;gap:6px;padding:0;border-radius:0}
+.chip{background:var(--chipbg);border-radius:2px;font-size:12px;font-weight:600;letter-spacing:.08em}
+.chip[aria-pressed=true]{background:var(--tint);color:var(--on-tint);box-shadow:none}
+.trow .tv b{font:400 22px/1.1 var(--display);letter-spacing:.01em}
+.trow[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--tint)}
+.srow.total .val{font:400 26px/1 var(--display);letter-spacing:.01em}
+.mark{font:400 15px var(--display)}
+.stamp{display:none}
+.reset-link{font:600 11px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+/* Schwebende Leiste am iPhone: hell (im Dunkelmodus Void) */
+.bbar{background:var(--glass);border:1px solid var(--glass-edge);border-radius:4px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bbar>div span,.bbar>.grow span{color:var(--top-quiet);font:600 10.5px var(--font);letter-spacing:.14em;text-transform:uppercase}
+.bbar>div span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bbar>div b{color:var(--label);font-weight:600;flex:none;overflow:visible}
+@media (max-width:359px){.bbar>div span,.bbar>.grow span{font-size:9.5px;letter-spacing:.1em}.bbar>div b{font-size:14px}.bbar>.grow b{font-size:20px}}
+.bbar>.grow b{font:400 22px/1 var(--display);letter-spacing:.01em}
+.bbar .cta{background:var(--tint);color:var(--on-tint);border-radius:2px}
+.toast{background:#091128;color:#F2F3F3;border-radius:2px}
+/* Fusszeile: Void, Gold als kleine Zeile und 1px-Linie, nur Schriftzug */
+.vfoot{background:#091128;color:#F2F3F3;padding:40px max(16px,env(safe-area-inset-right,0px)) calc(128px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.vfoot b{display:block;font:400 18px/1.2 var(--font)}
+.vfoot small{display:block;margin-top:6px;font:600 11px/1 var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.vfoot .fa{margin-top:22px;font:400 14px/1.6 var(--font);color:rgba(242,243,243,.72)}
+.vfoot .fc{margin-top:26px;padding-top:14px;border-top:1px solid var(--gold);font:500 11px/1.4 var(--font);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,243,243,.6);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+@media (max-width:899px){
+  .deal-row .field input{background:transparent!important;border-radius:0!important;border-bottom:1px solid var(--uline);font:400 38px/1 var(--display)!important;letter-spacing:.01em;height:64px!important;box-shadow:none!important}
+  .deal-row .field input:focus{border-bottom:2px solid var(--label)}
+}
+@media (max-width:359px){.hero h1{font-size:40px}}
+@media (min-width:600px) and (max-width:899px){
+  .hero,.side,.rest,.vfoot{max-width:none;margin-inline:0;padding-left:max(16px,calc((100% - 680px)/2 + 16px));padding-right:max(16px,calc((100% - 680px)/2 + 16px))}
+}
+@media (min-width:900px){
+  .hero{padding-top:44px;padding-bottom:44px}
+  .hero h1{font-size:72px}.hero .sub{font-size:19px;margin:18px 0 30px}
+  .seg2{max-width:380px}.seg2 button{min-height:32px;font-size:11px}
+  .hcard{padding:24px 28px 26px}.hcard .big{font-size:88px}
+  .hstats{border:0;gap:10px}
+  .hstats>div,.hstats>div+div{background:transparent;border-radius:0;border-top:1px solid var(--gold);padding:12px 0 0}
+  .hstats span{font:600 11px var(--font);letter-spacing:.14em;text-transform:uppercase}
+  .hstats b{font-size:19px;margin-top:6px}
+  .xrow{max-width:380px}.xbtn{height:34px;font-size:11px;box-shadow:inset 0 0 0 1px var(--uline)}
+  .side{border-inline-end:1px solid rgba(9,17,40,.08);padding-top:28px}
+  .group-h{font-size:11px;color:var(--label2)}
+  .list{box-shadow:0 0 0 1px rgba(9,17,40,.08)}
+  .field input{background:transparent;box-shadow:none;border-radius:0;border-bottom:1px solid var(--uline);padding:4px 2px}
+  .field input:focus{box-shadow:none;border-bottom:2px solid var(--label)}
+  .round-btn,.stepper{box-shadow:none;background:var(--chipbg)}
+  .chip{background:var(--chipbg)}
+  .trow .tv b{font-size:20px}.srow.total .val{font-size:22px}
+  .vfoot{padding:44px 32px 36px;display:grid;grid-template-columns:auto 1fr;gap:0 48px;align-items:end}
+  .vfoot .fa{margin-top:0;text-align:end}.vfoot .fc{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
 <header class="toolbar" id="toolbar">
   <div class="tb-logo"><img src="BOS_Logo.png" alt="BlackOak Solutions"></div>
-  <div class="tb-brand"><small data-i="lab"></small><b>BlackOak Solutions</b></div>
+  <div class="tb-brand"><small data-i="lab"></small><b><span class="w1">BlackOak</span> Solutions</b></div>
   <div class="pill-select">
     <select id="lang" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option></select>
     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4 5 6.5 7.5 4"/></svg>
@@ -357,6 +494,7 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
   <button class="tb-btn primary" id="copyTop" type="button"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span data-i="copy"></span></button>
 </header>
 
+<noscript><p style="padding:24px;font:16px sans-serif">Dieser Rechner braucht JavaScript. · This calculator needs JavaScript.</p></noscript>
 <div class="layout">
   <section class="hero">
     <h1 data-i="title"></h1>
@@ -366,8 +504,8 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
       <button type="button" role="radio" id="mode-rev" aria-checked="false" data-i="rev"></button>
     </div>
     <div class="hcard">
-      <img class="wm" src="BOS_Logo.png" alt="">
-      <div class="brandrow"><span class="brand"><img src="BOS_Logo.png" alt="">BlackOak Solutions</span><span class="mode-badge" id="hMode"></span></div>
+      
+      <div class="brandrow"><span class="brand"><span><span class="w1">BlackOak</span> Solutions</span></span><span class="mode-badge" id="hMode"></span></div>
       <label class="proj"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.6s-4.7-4.4-4.7-8a4.7 4.7 0 0 1 9.4 0c0 3.6-4.7 8-4.7 8Z"/><circle cx="8" cy="6.5" r="1.7"/></svg><input id="addr" type="text" autocomplete="off" enterkeyhint="done" maxlength="90"></label>
       <div class="k" id="hK"></div>
       <div class="big num" id="hBig" role="status"></div>
@@ -508,12 +646,16 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
         <div class="list plain" id="tot"></div>
       </div>
       <div class="group"><div class="foot" data-i="footDisc"></div></div>
-      <div class="stamp"><img src="BOS_Logo.png" alt=""><i></i><div><b>BlackOak Solutions GmbH</b><span>Lichtenauergasse 6/8, 1020 Wien</span><span>FN 659435 h - UID ATU82434849</span></div></div>
       <button type="button" class="reset-link" id="resetBottom" data-i="reset"></button>
     </div>
   </div>
 </div>
 
+<footer class="vfoot">
+  <div class="fb"><div><b><span class="w1">BlackOak</span> Solutions GmbH</b><small>Strategic Advisory</small></div></div>
+  <div class="fa">Lichtenauergasse 6/8, 1020 Wien<br>FN 659435 h · UID ATU82434849</div>
+  <div class="fc"><span>© 2026 BlackOak Solutions GmbH</span><span data-i="lab"></span></div>
+</footer>
 <div class="bbar" id="bbar">
   <div><span id="b1l"></span><b class="num" id="b1v"></b></div>
   <div><span data-i="gN"></span><b class="num" id="b2v"></b></div>
@@ -566,9 +708,9 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
-  var KEY='blackoak-wohnungsankauf-v3';
+  var KEY='blackoak-wohnungsankauf-v4';
   var TX={de:{
-    lab:'Wohnungsankauf Lab',title:'Wohnungsankauf-Rechner',sub:'Vom Kaufpreis zur Kaltmiete, die die Wohnung bringen soll. Oder von der Miete zurück zum Kaufpreis.',
+    lab:'Wohnungsankauf Lab',title:'Wohnungsankauf-Rechner',sub:'Der richtige Kaufpreis.',
     fwd:'Preis → Miete',rev:'Miete → Preis',reset:'Zurücksetzen',copy:'Ergebnis kopieren',
     gKp:'Kaufpreis',kpt:'Kaufpreis',unitTot:'€ gesamt',gKalt:'Kaltmiete',kalt:'Kaltmiete pro m²',unitKalt:'€ pro m² und Monat',
     sample:'Beispielwerte. Zahl antippen oder Leiste schieben.',gArea:'Größe',area:'Größe der Wohnung',subArea:'Wohnfläche',
@@ -581,9 +723,9 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     years:'Jahre',month1:'Monat',y:'J.',mo:'Mon.',perM2:'pro m²',perM2Mo:'pro m² und Monat',perMo:'pro Monat',perYr:'pro Jahr',at:'bei',total:'gesamt',term:'Laufzeit',
     kRes:'Kaltmiete, die die Wohnung bringen soll',kResRev:'Kaufpreis, den die Miete trägt',noHmz:'Die Kaltmiete liegt nicht über der Rücklage. Es bleibt kein HMZ, aus dem sich ein Kaufpreis ergibt.',
     hmz:'HMZ',gik:'Gesamtkosten',rent:'Kaltmiete',price:'Kaufpreis',nkL:'Nebenkosten',rlL:'Rücklage',yield:'HMZ eines Jahres in % der Gesamtkosten',
-    addrPh:'Adresse der Wohnung',addr:'Adresse',date:'Datum',appInstall:'Als App installieren',appOpen:'App öffnen',pdf:'PDF erstellen',xls:'Excel erstellen',saved:'Datei erstellt',saveFail:'Speichern war nicht möglich',totH:'Gesamt bei',byTerm:'nach Laufzeit',copied:'Ergebnis kopiert',resetDone:'Zurückgesetzt',app:'BlackOak Wohnungsankauf-Rechner',size:'Größe'
+    addrPh:'Adresse der Wohnung',addr:'Adresse',date:'Datum',appInstall:'Als App installieren',appOpen:'App öffnen',pdf:'PDF erstellen',xls:'Excel erstellen',saved:'Datei erstellt',saveFail:'Speichern war nicht möglich',priceS:'Kaufpreis',totH:'Gesamt bei',byTerm:'nach Laufzeit',copied:'Ergebnis kopiert',resetDone:'Zurückgesetzt',app:'BlackOak Wohnungsankauf-Rechner',size:'Größe'
   },en:{
-    lab:'Purchase Lab',title:'Apartment Purchase Calculator',sub:'From the purchase price to the net rent the apartment needs to bring in. Or from the rent back to the price.',
+    lab:'Purchase Lab',title:'Apartment Purchase Calculator',sub:'The right price to pay.',
     fwd:'Price → Rent',rev:'Rent → Price',reset:'Reset',copy:'Copy result',
     gKp:'Purchase price',kpt:'Purchase price',unitTot:'€ total',gKalt:'Net rent',kalt:'Net rent per m²',unitKalt:'€ per m² per month',
     sample:'Sample values. Tap the number or drag the slider.',gArea:'Size',area:'Apartment size',subArea:'Living area',
@@ -596,7 +738,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     years:'years',month1:'month',y:'y',mo:'mo',perM2:'per m²',perM2Mo:'per m² per month',perMo:'per month',perYr:'per year',at:'at',total:'total',term:'Term',
     kRes:'Net rent the apartment needs to bring in',kResRev:'Purchase price the rent supports',noHmz:'The net rent is not higher than the reserve fund. No main rent is left to derive a price from.',
     hmz:'Main rent (HMZ)',gik:'Total cost',rent:'Net rent',price:'Purchase price',nkL:'Purchase costs',rlL:'Reserve fund',yield:'One year of HMZ as % of total cost',
-    addrPh:'Property address',addr:'Address',date:'Date',appInstall:'Install as app',appOpen:'Open app',pdf:'Create PDF',xls:'Create Excel',saved:'File created',saveFail:'Could not save the file',totH:'Total at',byTerm:'by term',copied:'Result copied',resetDone:'Reset',app:'BlackOak Apartment Purchase Calculator',size:'Size'
+    addrPh:'Property address',addr:'Address',date:'Date',appInstall:'Install as app',appOpen:'Open app',pdf:'Create PDF',xls:'Create Excel',saved:'File created',saveFail:'Could not save the file',priceS:'Price',totH:'Total at',byTerm:'by term',copied:'Result copied',resetDone:'Reset',app:'BlackOak Apartment Purchase Calculator',size:'Size'
   }};
   var DEF={mode:'fwd',lang:'de',addr:'',kpt:270000,kp:4500,kalt:16,area:60,nk:13,rl:1.12,n:300,touched:false};
   var TERMS=[60,120,180,240,300,360];
@@ -675,9 +817,9 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     if(ok)$('hStats').innerHTML=(fwd?stat(t('price')+P,eur(r.kp)):stat(t('hmz')+P,eur(r.hmz)))+stat(t('gik')+P,eur(r.gik))+
       (fwd?stat(t('rent')+' '+t('perMo'),eur(r.kalt*A)):stat(t('price')+' '+t('total'),eur(r.kp*A)));
 
-    $('b1l').textContent=fwd?t('price'):t('rent')+P;$('b1v').textContent=eur(fwd?S.kpt:S.kalt);
+    $('b1l').textContent=fwd?t('priceS'):t('rent')+' / m²';$('b1v').textContent=eur(fwd?S.kpt:S.kalt);
     $('b2v').textContent=termShort(n);
-    $('b3l').textContent=(fwd?t('rent'):t('price'))+P;$('b3v').textContent=ok?eur(head):'–';
+    $('b3l').textContent=(fwd?t('rent'):t('priceS'))+' / m²';$('b3v').textContent=ok?eur(head):'–';
 
     ['g-terms','g-chart','g-way','g-tot'].forEach(function(id){$(id).hidden=!ok;});
     if(!ok){last=null;chartArgs=null;snap=null;save();return;}
@@ -923,7 +1065,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     }).catch(function(){});
   }else{$('xrow').hidden=false;}
   applyLang();
-  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){});}
+  if(!window.claude&&'serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(function(){});}
 })();
 </script>
 </body>
