@@ -1,6 +1,6 @@
 // Offline: Seite zuerst aus dem Netz (immer aktuell), sonst aus dem Cache; Schriften und Bilder aus dem Cache.
 // Die Version aendert sich bei jedem Build von selbst, alte Caches werden geloescht.
-const CACHE='bo-purchase-2b6c433c45';
+const CACHE='bo-purchase-423718c3ae';
 const FILES=["./", "index.html", "BOS_Logo.png", "favicon.ico", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "fonts/Anton-Regular.woff", "fonts/Montserrat-var.woff", "fonts/playfair-display-latin-var.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('bo-purchase-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

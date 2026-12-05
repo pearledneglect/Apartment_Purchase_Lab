@@ -489,6 +489,8 @@ body::before{background:var(--topbar)}
 .group-h>span:first-child{flex:none;white-space:nowrap}
 .group-h .tools{flex:1 1 auto;min-width:0;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:899px){.pill-select select{height:23px;font-size:9.5px;letter-spacing:.1em;padding:0 18px 0 8px}.pill-select svg{right:6px;width:8px;height:8px}}
+/* Kleine Fliesstexte (Hinweise unter den Abschnitten) im Blocksatz, letzte Zeile linksbuendig */
+.foot{text-align:justify;text-align-last:start;-webkit-hyphens:auto;hyphens:auto}
 /* Euro-Zeichen: in beiden Sprachen derselbe kleine Abstand zur Zahl */
 /* Firmenname: beide Woerter semibold (von Oz gewaehlt 05.12.2026) */
 .tb-brand b,.brand,.vfoot b{font-weight:600}
@@ -744,7 +746,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     sheetMsg:'Kopieren war hier nicht möglich. Bitte den Text markieren und kopieren.',done:'Fertig',
     years:'Jahre',month1:'Monat',y:'J.',mo:'Mon.',perM2:'pro m²',perM2Mo:'pro m² und Monat',perMo:'pro Monat',perYr:'pro Jahr',at:'bei',total:'gesamt',term:'Laufzeit',
     kRes:'Kaltmiete, die die Wohnung bringen soll',kResRev:'Kaufpreis, den die Miete trägt',noHmz:'Die Kaltmiete liegt nicht über der Rücklage. Es bleibt kein HMZ, aus dem sich ein Kaufpreis ergibt.',
-    hmz:'HMZ',gik:'Gesamtkosten',rent:'Kaltmiete',price:'Kaufpreis',nkL:'Nebenkosten',rlL:'Rücklage',yield:'HMZ eines Jahres in % der Gesamtkosten',yieldS:'HMZ pro Jahr in % der Kosten',kResS:'Soll-Kaltmiete der Wohnung',kResRevS:'Tragbarer Kaufpreis',xIn:'Eingaben',xTot:'Gesamt für die Wohnung',xNote:'Getönte Felder sind Eingaben und können geändert werden. Alles andere rechnet mit.',
+    hmz:'HMZ',gik:'Gesamtkosten',rent:'Kaltmiete',price:'Kaufpreis',nkL:'Nebenkosten',rlL:'Rücklage',yield:'HMZ eines Jahres in % der Gesamtkosten',yieldS:'HMZ pro Jahr in % der Kosten',kResS:'Soll-Kaltmiete der Wohnung',kResRevS:'Tragbarer Kaufpreis',cAcq:'Anschaffung',cInv:'Gesamtinvestition',cCalc:'Mietkalkulation',xIn:'Eingaben',xTot:'Gesamt für die Wohnung',xNote:'Getönte Felder sind Eingaben und können geändert werden. Alles andere rechnet mit.',
     addrPh:'Adresse der Wohnung',addr:'Adresse',date:'Datum',appInstall:'Als App installieren',appOpen:'App öffnen',pdf:'PDF erstellen',xls:'Excel erstellen',saved:'Datei erstellt',saveFail:'Speichern war nicht möglich',priceS:'Kaufpreis',totH:'Gesamt bei',byTerm:'nach Laufzeit',copied:'Ergebnis kopiert',resetDone:'Zurückgesetzt',app:'BlackOak Wohnungsankauf-Rechner',size:'Größe'
   },en:{
     lab:'Purchase Lab',title:'Apartment Purchase Calculator',sub:'The right price to pay.',
@@ -759,17 +761,18 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     sheetMsg:'Copying was not possible here. Please select the text and copy it.',done:'Done',
     years:'years',month1:'month',y:'y',mo:'mo',perM2:'per m²',perM2Mo:'per m² per month',perMo:'per month',perYr:'per year',at:'at',total:'total',term:'Term',
     kRes:'Net rent the apartment needs to bring in',kResRev:'Purchase price the rent supports',noHmz:'The net rent is not higher than the reserve fund. No main rent is left to derive a price from.',
-    hmz:'Main rent (HMZ)',gik:'Total cost',rent:'Net rent',price:'Purchase price',nkL:'Purchase costs',rlL:'Reserve fund',yield:'One year of HMZ as % of total cost',yieldS:'HMZ per year, % of cost',kResS:'Net rent the apartment must earn',kResRevS:'Price the rent supports',xIn:'Inputs',xTot:'Total for the apartment',xNote:'Shaded cells are inputs and can be changed. Everything else recalculates.',
+    hmz:'Main rent (HMZ)',gik:'Total cost',rent:'Net rent',price:'Purchase price',nkL:'Purchase costs',rlL:'Reserve fund',yield:'One year of HMZ as % of total cost',yieldS:'HMZ per year, % of cost',kResS:'Net rent the apartment must earn',kResRevS:'Price the rent supports',cAcq:'Acquisition',cInv:'Total investment',cCalc:'Rent calculation',xIn:'Inputs',xTot:'Total for the apartment',xNote:'Shaded cells are inputs and can be changed. Everything else recalculates.',
     addrPh:'Property address',addr:'Address',date:'Date',appInstall:'Install as app',appOpen:'Open app',pdf:'Create PDF',xls:'Create Excel',saved:'File created',saveFail:'Could not save the file',priceS:'Price',totH:'Total at',byTerm:'by term',copied:'Result copied',resetDone:'Reset',app:'BlackOak Apartment Purchase Calculator',size:'Size'
   }};
   var DEF={mode:'fwd',lang:'de',addr:'',kpt:270000,kp:4500,kalt:16,area:60,nk:13,rl:1.12,n:300,touched:false};
   var TERMS=[60,120,180,240,300,360];
   var S=Object.assign({},DEF),f2,fx,loc;
   function t(k){return TX[S.lang][k];}
-  function setLoc(){loc=S.lang==='en'?'en-GB':'de-DE';f2=new Intl.NumberFormat(loc,{minimumFractionDigits:2,maximumFractionDigits:2});fx=new Intl.NumberFormat(loc,{maximumFractionDigits:2});}
-  function eur(v){return (S.lang==='en'?'€':'€ ')+f2.format(v);}
+  // Zahlen, Preise und Datum immer in oesterreichischer Schreibweise (€ 3.598,98, 05.12.2026), auch auf Englisch
+  function setLoc(){loc='de-DE';f2=new Intl.NumberFormat(loc,{minimumFractionDigits:2,maximumFractionDigits:2});fx=new Intl.NumberFormat(loc,{maximumFractionDigits:2});}
+  function eur(v){return '€ '+f2.format(v);}
   function dsp(x){return String(x).replace(/^€\s?/,'<span class="cur">€</span>');}
-  function big(v){var s=f2.format(v),i=s.lastIndexOf(S.lang==='en'?'.':',');return '<span class="cur">€</span>'+s.slice(0,i)+'<span class="cents">'+s.slice(i)+'</span>';}
+  function big(v){var s=f2.format(v),i=s.lastIndexOf(',');return '<span class="cur">€</span>'+s.slice(0,i)+'<span class="cents">'+s.slice(i)+'</span>';}
   function termText(n){var y=Math.floor(n/12),m=n%12;return y+' '+t('years')+(m?' '+m+' '+(m===1?t('month1'):t('months')):'');}
   function termShort(n){return n%12?Math.floor(n/12)+' '+t('y')+' '+(n%12)+' '+t('mo'):(n/12)+' '+t('years');}
 
@@ -784,9 +787,12 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
   };
   var KEYS=Object.keys(C),RK=['kpt','kalt','area','n'];
 
+  // Startsprache = Systemsprache des Geraets (Deutsch bei de-*, sonst Englisch). Nur eine von Hand gewaehlte Sprache wird gemerkt.
+  function sysLang(){try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||'de';return /^de\b/i.test(l)?'de':'en';}catch(e){return 'de';}}
+  S.lang=sysLang();
   try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){
     KEYS.forEach(function(k){var v=o[k];if(k!=='kp'&&typeof v==='number'&&isFinite(v)&&C[k].ok(v))S[k]=v;});
-    if(o.mode==='rev')S.mode='rev';if(o.lang==='en')S.lang='en';if(typeof o.addr==='string')S.addr=o.addr.slice(0,90);S.touched=!!o.touched;}}}catch(e){}
+    if(o.mode==='rev')S.mode='rev';if(o.langSet===true){S.langSet=true;S.lang=o.lang==='en'?'en':'de';}if(typeof o.addr==='string')S.addr=o.addr.slice(0,90);S.touched=!!o.touched;}}}catch(e){}
   S.kp=S.kpt/S.area;setLoc();
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
@@ -814,7 +820,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
   var CHK='<svg class="chk" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
   function srow(op,lb,vl,cls){return '<div class="row srow'+(cls?' '+cls:'')+'"><span class="lbl">'+(op?'<i class="op">'+op+'</i>':'')+lb+'</span><span class="val num">'+(cls==='total'?dsp(vl):vl)+'</span></div>';}
   function stat(lb,vl){return '<div><span>'+lb+'</span><b class="num">'+vl+'</b></div>';}
-  var last=null,chartArgs=null,snap=null;
+  var last=null,lastHtml=null,chartArgs=null,snap=null;
 
   var MQ=window.matchMedia?window.matchMedia('(max-width:899px)'):null;
   function narrow(){return !!(MQ&&MQ.matches);}
@@ -859,7 +865,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     $('b3l').textContent=(fwd?t('rent'):t('priceS'))+' / m²';$('b3v').innerHTML=ok?dsp(eur(head)):'–';
 
     ['g-terms','g-chart','g-way','g-tot'].forEach(function(id){$(id).hidden=!ok;});
-    if(!ok){last=null;chartArgs=null;snap=null;save();return;}
+    if(!ok){last=null;lastHtml=null;chartArgs=null;snap=null;save();return;}
 
     $('terms-tool').textContent=(fwd?t('rent'):t('price'))+(NW?P:fwd?PM:P);
     var terms=TERMS.indexOf(n)>-1?TERMS:TERMS.concat([n]).sort(function(a,b){return a-b;});
@@ -900,9 +906,26 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     $('chart').setAttribute('aria-label',(fwd?t('rent')+PM:t('price')+P)+' '+t('byTerm')+'. '+termText(n)+': '+eur(head)+'.');
     drawChart();
 
-    var L=[t('app')].concat(S.addr?[t('addr')+': '+S.addr]:[],[t('price')+': '+eur(r.kp*A)+' ('+eur(r.kp)+P+')',t('size')+': '+fx.format(A)+' m²',nkLb+': '+eur(r.nk*A),t('gik')+': '+eur(r.gik*A)+' ('+eur(r.gik)+P+')',
-      t('term')+': '+mon+' ('+termText(n)+')',t('hmz')+': '+eur(r.hmz)+PM,t('rlL')+': '+eur(S.rl)+PM,t('rent')+': '+eur(r.kalt)+PM+' = '+eur(r.kalt*A)+' '+t('perMo')]);
-    last=L.join('\n');
+    // Kopie des Ergebnisses: als gestaltete Karte (HTML) und als Text, gleicher Aufbau
+    var cM2=' / m² / '+t('month1'),cMo=' / '+t('month1'),pct='('+fx.format(S.nk)+' %)',B=[];
+    var bAcq={h:t('cAcq'),rows:fwd?[[t('price'),eur(S.kpt),eur(r.kp)+P,1],[t('size'),fx.format(A)+' m²','',1],[t('nkL')+' '+pct,eur(r.nk*A)]]:[[t('size'),fx.format(A)+' m²','',1],[t('nkL')+' '+pct,eur(r.nk*A)]]};
+    var bInv={k:t('cInv'),big:eur(r.gik*A),sub:eur(r.gik)+P};
+    var bCalc={h:t('cCalc'),rows:(fwd?[]:[[t('rent'),eur(S.kalt)+cM2,eur(S.kalt*A)+cMo,1]]).concat([[t('term'),mon,'('+termText(n)+')',1,1],[t('hmz'),eur(r.hmz)+cM2],[t('rlL'),eur(S.rl)+cM2,'',fwd?0:1]])};
+    var bRes=fwd?{k:t('rent'),big:eur(r.kalt*A)+cMo,sub:eur(r.kalt)+PM}:{k:t('price'),big:eur(r.kp*A),sub:eur(r.kp)+P};
+    B=fwd?[bAcq,bInv,bCalc,bRes]:[bCalc,bInv,bAcq,bRes];
+    var tx=['BLACKOAK SOLUTIONS',t('title')].concat(S.addr?[S.addr]:[]);
+    B.forEach(function(q){tx.push('');if(q.h){tx.push(q.h);q.rows.forEach(function(w){tx.push(w[0]+': '+w[1]+(w[2]?(w[4]?' '+w[2]:' ('+w[2]+')'):''));});}else{tx.push(q.k.toUpperCase());tx.push(q.big+' ('+q.sub+')');}});
+    last=tx.join('\n');
+    var FF="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;",G='#6F6F6B',HR='<div style="border-top:1px solid #E6E6E3;margin:18px 0 20px;font-size:0;line-height:0">&nbsp;</div>';
+    function hx(v){return xesc(v).replace(/ /g,'&nbsp;');}
+    lastHtml='<div style="'+FF+'max-width:640px;border:1px solid #E3E3E0;border-radius:14px;padding:22px 26px 24px;color:#1B1B1B;background:#FFFFFF">'+
+      '<div style="font-size:11px;letter-spacing:.06em;color:'+G+';font-weight:600">BLACKOAK SOLUTIONS</div>'+
+      '<div style="font-size:26px;font-weight:700;margin:6px 0 0">'+xesc(t('title'))+'</div>'+(S.addr?'<div style="font-size:14px;color:'+G+';margin:6px 0 0">'+xesc(S.addr)+'</div>':'')+
+      B.map(function(q){return HR+(q.h?'<div style="font-size:15px;font-weight:700;margin:0 0 6px">'+xesc(q.h)+'</div><table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;'+FF+'">'+q.rows.map(function(w){
+          var val=(w[3]?'<b>'+hx(w[1])+'</b>':hx(w[1]))+(w[2]&&w[4]?' <i>'+hx(w[2])+'</i>':'');
+          return '<tr><td style="font-size:15px;padding:6px 0;color:#1B1B1B">'+xesc(w[0])+'</td><td align="right" style="font-size:15px;padding:6px 0;text-align:right;color:#1B1B1B">'+val+'</td></tr>'+
+            (w[2]&&!w[4]?'<tr><td></td><td align="right" style="font-size:13px;padding:0 0 6px;text-align:right;color:'+G+'">'+hx(w[2])+'</td></tr>':'');}).join('')+'</table>'
+        :'<div style="font-size:11px;letter-spacing:.06em;color:'+G+';font-weight:600">'+xesc(q.k.toUpperCase())+'</div><div style="font-size:34px;font-weight:700;line-height:1.15;margin:6px 0 2px">'+hx(q.big)+'</div><div style="font-size:13px;color:'+G+'">'+hx(q.sub)+'</div>');}).join('')+'</div>';
     save();
     fitLines();
   }
@@ -936,7 +959,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
   }
   KEYS.forEach(function(k){
     var el=$('in-'+k),c=C[k];
-    el.addEventListener('input',function(){var v=BO.parseNum(el.value.trim(),S.lang==='en');if(isFinite(v)&&c.ok(v))set(k,v,k);});
+    el.addEventListener('input',function(){var v=BO.parseNum(el.value.trim(),false);if(isFinite(v)&&c.ok(v))set(k,v,k);});
     el.addEventListener('blur',function(){el.value=c.fmt(S[k]);});
     el.addEventListener('focus',function(){try{el.select();}catch(e){}});
     el.addEventListener('keydown',function(e){if(e.key==='Enter')el.blur();});
@@ -952,15 +975,22 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
   $('mode-rev').addEventListener('click',function(){S.mode='rev';render();});
   $('addr').addEventListener('input',function(){S.addr=$('addr').value;render();});
   $('addr').addEventListener('keydown',function(e){if(e.key==='Enter')$('addr').blur();});
-  $('lang').addEventListener('change',function(){S.lang=$('lang').value==='en'?'en':'de';applyLang();});
+  $('lang').addEventListener('change',function(){S.langSet=true;S.lang=$('lang').value==='en'?'en':'de';applyLang();});
 
   var tt;
   function toast(msg){var e=$('toast');e.textContent=msg;e.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show');},1800);}
-  function reset(){S=Object.assign({},DEF,{mode:S.mode,lang:S.lang});try{localStorage.removeItem(KEY);}catch(e){}if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();$('addr').value='';render();toast(t('resetDone'));}
+  function reset(){S=Object.assign({},DEF,{mode:S.mode,lang:S.lang,langSet:S.langSet});try{localStorage.removeItem(KEY);}catch(e){}if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();$('addr').value='';render();toast(t('resetDone'));}
   function copy(){
     if(!last)return;
     var manual=function(){$('sheetText').value=last;$('sheet').hidden=false;$('sheetText').focus();$('sheetText').select();};
-    try{navigator.clipboard.writeText(last).then(function(){toast(t('copied'));},manual);}catch(e){manual();}
+    var done=function(){toast(t('copied'));};
+    // 1. Karte und Text zusammen, 2. Karte ueber die Auswahl, 3. nur Text, 4. Text zum Markieren
+    var plain=function(){try{navigator.clipboard.writeText(last).then(done,manual);}catch(e){manual();}};
+    var viaSel=function(){try{var d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0;width:640px;background:#fff';d.innerHTML=lastHtml;document.body.appendChild(d);
+      var rg=document.createRange();rg.selectNodeContents(d);var se=window.getSelection();se.removeAllRanges();se.addRange(rg);var ok=document.execCommand('copy');se.removeAllRanges();d.remove();if(ok)done();else plain();}catch(e){plain();}};
+    try{if(lastHtml&&window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+      navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([lastHtml],{type:'text/html'}),'text/plain':new Blob([last],{type:'text/plain'})})]).then(done,viaSel);}
+      else if(lastHtml)viaSel();else plain();}catch(e){viaSel();}
   }
   $('resetTop').addEventListener('click',reset);$('resetBottom').addEventListener('click',reset);
   $('copyTop').addEventListener('click',copy);$('copyBar').addEventListener('click',copy);
@@ -1035,7 +1065,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     X.terms.forEach(function(k){var q=X.calc(k),b=k===n,c=fwd?[q.hmz,q.kalt,q.kalt*A]:[q.gik,q.kp,q.kp*A];
       if(b)RECT(L,y+0.3,W,RH+RG-0.5,0.9);
       y+=RH;T(cx[0],y,termShort(k),FS,b);T(cx[1],y,String(k),FS,b,0,'r');c.forEach(function(v,i){T(cx[i+2],y,eur(v),FS,b,0,'r');});y+=RG;LN(y,0.85,0.4);});
-    y+=12;LN(y,0.85,0.4);y+=11;wrap(t('footDisc'),7.2,W).forEach(function(l){T(L,y,l,7.2,false,0.45);y+=9;});
+    y+=12;LN(y,0.85,0.4);y+=11;wrap(t('footDisc'),7.2,W).forEach(function(l,i,a){var sp=l.split(' ').length-1,ex=(W-tw(l,7.2))/(sp||1);
+      if(i<a.length-1&&sp>2&&ex<3&&l.indexOf('²')<0)ops.push('BT /F1 7.2 Tf 0.45 g '+ex.toFixed(3)+' Tw '+L+' '+(PH-y).toFixed(2)+' Td ('+penc(l)+') Tj 0 Tw ET');else T(L,y,l,7.2,false,0.45);y+=9;});
 
     LN(796,0,0.8);T(L,808,STAMP[0],8,true);T(L,818,STAMP[1]+' · '+STAMP[2].replace(' - ',' · '),7,false,0.4);
     var stream=ops.join('\n'),obj=[];
@@ -1075,7 +1106,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
   function buildXlsx(){
     var X=snap,fwd=X.fwd,A=X.A,r=X.r,n=X.n,en=S.lang==='en',P=' '+t('perM2'),PM=' '+t('perM2Mo');
     var INK='0B0B0B',GREY='666561',LINE='D9D7D0',SOFT='F3F2EE',ON='F5F5F3',QUIET='B5AFA3',DLINE='3A3A38';
-    var EUR=en?'"€"#,##0.00':'"€ "#,##0.00',M2='#,##0.00" m²"',MON='0" '+t('months')+'"',PCT='0.0" %"';
+    var EUR='"€ "#,##0.00',M2='#,##0.00" m²"',MON='0" '+t('months')+'"',PCT='0.0" %"';
     var fonts=[],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],borders=[],nfs=[],xfs=[],cache={};
     function ix(a,x){var i=a.indexOf(x);if(i<0){a.push(x);i=a.length-1;}return i;}
     function sd(tag,c){return c?'<'+tag+' style="'+(c[1]||'thin')+'"><color rgb="FF'+c[0]+'"/></'+tag+'>':'<'+tag+'/>';}
@@ -1179,7 +1210,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
         F:{v:(fwd?q.kalt:q.kp)*A,f:Fm(function(c){return 'E'+i+'*'+c('area');}),o:{nf:EUR,ind:1}}});});
     gap(18);
     line(6,{bot:[LINE]});
-    span(line(52,{},{B:{v:t('footDisc'),o:{sz:8,c:GREY,wrap:1}}}),'B','F');
+    span(line(52,{},{B:{v:t('footDisc'),o:{sz:8,c:GREY,wrap:1,h:'justify',v:'top'}}}),'B','F');
     gap(8);
     line(18,{top:[INK]},{B:{v:'BlackOak Solutions GmbH',o:{sz:8.5,b:1,v:'bottom'}}});
     span(line(15,{},{B:{v:'Lichtenauergasse 6/8, 1020 Wien · FN 659435 h · UID ATU82434849',o:{sz:8,c:GREY}}}),'B','F');
