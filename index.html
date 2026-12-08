@@ -490,7 +490,7 @@ body::before{background:var(--topbar)}
 .group-h .tools{flex:1 1 auto;min-width:0;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:899px){.pill-select select{height:23px;font-size:9.5px;letter-spacing:.1em;padding:0 18px 0 8px}.pill-select svg{right:6px;width:8px;height:8px}}
 /* Kleine Fliesstexte (Hinweise unter den Abschnitten) im Blocksatz, letzte Zeile linksbuendig */
-.foot{text-align:justify;text-align-last:start;-webkit-hyphens:auto;hyphens:auto}
+.foot.just{text-align:justify;text-align-last:start;-webkit-hyphens:auto;hyphens:auto}
 /* Euro-Zeichen: in beiden Sprachen derselbe kleine Abstand zur Zahl */
 /* Firmenname: beide Woerter semibold (von Oz gewaehlt 05.12.2026) */
 .tb-brand b,.brand,.vfoot b{font-weight:600}
@@ -824,6 +824,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
 
   var MQ=window.matchMedia?window.matchMedia('(max-width:899px)'):null;
   function narrow(){return !!(MQ&&MQ.matches);}
+  // Blocksatz nur fuer laengere Hinweise; kurze Saetze bleiben linksbuendig, sonst entstehen grosse Wortluecken
+  function justifyNotes(){var n=document.querySelectorAll('.foot');for(var i=0;i<n.length;i++)n[i].classList.toggle('just',n[i].textContent.trim().length>140);}
   function fitLines(){
     var els=document.querySelectorAll('.srow .lbl,.hcard .k,.lblw .t,.lblw .s,.group-h .tools,.hstats span,.unit-tag');
     for(var i=0;i<els.length;i++){var e=els[i];e.style.fontSize='';e.style.letterSpacing='';if(!e.clientWidth)continue;
@@ -927,7 +929,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
             (w[2]&&!w[4]?'<tr><td></td><td align="right" style="font-size:13px;padding:0 0 6px;text-align:right;color:'+G+'">'+hx(w[2])+'</td></tr>':'');}).join('')+'</table>'
         :'<div style="font-size:11px;letter-spacing:.06em;color:'+G+';font-weight:600">'+xesc(q.k.toUpperCase())+'</div><div style="font-size:34px;font-weight:700;line-height:1.15;margin:6px 0 2px">'+hx(q.big)+'</div><div style="font-size:13px;color:'+G+'">'+hx(q.sub)+'</div>');}).join('')+'</div>';
     save();
-    fitLines();
+    justifyNotes();fitLines();
   }
 
   function drawChart(){
