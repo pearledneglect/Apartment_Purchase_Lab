@@ -567,6 +567,201 @@ button:focus-visible,.trow:focus-visible,input:focus-visible{outline:2px solid v
   .mbox,.sheet .box{animation:mfade .16s ease-out}
   .toast,.toast.show,.btt,.btt.on{transform:none}
 }
+/* ===== Honorarnote Lab, Stand 08.12.2026 (Vorschau 1.3.0), uebernommen wie im Landlord-Chat: gleiche Kurven, Zeiten und Gesten =====
+   Druck antwortet in 0,09 s, loslassen 0,16 s ohne Federn; Fenster schliessen schneller als sie oeffnen; Zahlen bewegen sich nicht beim Tippen oder Schieben. */
+:root{--spring:cubic-bezier(.34,1.45,.5,1);--glide:cubic-bezier(.22,.9,.24,1);--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--pick:rgba(20,20,15,.11);--pickh:rgba(20,20,15,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pick:rgba(255,255,255,.1);--pickh:rgba(255,255,255,.17)}}
+.tb-btn,.xbtn,.chip,.round-btn,.stepper button,.seg2 button,.bbar .cta,.lbtn,.opt,.mclose,.btt,#sheetDone{transition:transform .16s var(--ease-out),box-shadow .28s ease,background-color .22s ease,color .22s ease,opacity .22s ease}
+:is(.tb-btn,.xbtn,.chip,.round-btn,.stepper button,.seg2 button,.bbar .cta,.lbtn,.mclose,.btt,#sheetDone):not(:disabled):active{transform:scale(.955);transition:transform .09s ease-out,box-shadow .09s,background-color .09s}
+.trow{transition:background-color .2s ease,transform .16s var(--ease-out),box-shadow .28s ease}
+.trow:active{transform:scale(.985);transition-duration:.09s}
+.round-btn,.stepper button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+
+/* Knoepfe antworten wie ein Schalter: die Aufschrift rollt nach oben, eine zweite Kopie rollt nach, der Knopf kehrt seine Farbe um.
+   Nur die Schrift rollt (Klasse .rl), das Zeichen daneben wechselt die Farbe mit. Form und Schrift bleiben die der Website: eckig, Versalien. */
+.tb-btn,.xbtn{--t1:var(--top-fg);--t2:var(--topbar);--b2:var(--top-fg);--ring:var(--top-fg)}
+.tb-btn.primary{--t1:var(--on-tint);--t2:var(--tint);--b2:var(--top-chip);--ring:var(--tint)}
+.xbtn{--t1:var(--label);--t2:var(--on-tint);--b2:var(--tint);--ring:var(--tint)}
+.rl{display:inline-block;overflow:hidden;vertical-align:middle;line-height:1.25;color:transparent;text-shadow:0 0 0 var(--t1),0 4em 0 var(--t2);transition:text-shadow .28s var(--ease-out)}
+:is(.tb-btn,.xbtn):not(:disabled):active{background-color:var(--b2);box-shadow:inset 0 0 0 1.5px var(--ring);color:var(--t2);transform:scale(.97)}
+:is(.tb-btn,.xbtn):not(:disabled):active .rl{text-shadow:0 -4em 0 var(--t1),0 0 0 var(--t2)}
+@media (hover:hover) and (pointer:fine){
+  :is(.tb-btn,.xbtn):not(:disabled):hover{background-color:var(--b2);box-shadow:inset 0 0 0 1.5px var(--ring),0 12px 26px rgba(0,0,0,.18);color:var(--t2);transform:scale(1.035);filter:none}
+  :is(.tb-btn,.xbtn):not(:disabled):hover .rl{text-shadow:0 -4em 0 var(--t1),0 0 0 var(--t2)}
+  :is(.tb-btn,.xbtn):not(:disabled):hover:active{transform:scale(.97)}
+}
+/* Nacht: der helle Knopf bekommt den feinen Goldrand wie im Lab */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tb-btn.primary{--ring:rgba(198,168,107,.8)}}
+@media (forced-colors:active){.rl{color:ButtonText;text-shadow:none}}
+
+/* Umschalter Preis > Miete / Miete > Preis: der dunkle Teil gleitet hinueber; mit dem Finger darueber streichen schaltet um */
+.seg2{position:relative;touch-action:pan-y}
+.seg2::before{content:"";position:absolute;left:2px;top:2px;bottom:2px;width:calc((100% - 6px)/2);border-radius:2px;background:var(--tint);transition:transform .46s var(--glide);pointer-events:none}
+.seg2[data-m="rev"]::before{transform:translateX(calc(100% + 2px))}
+.seg2 button{position:relative;z-index:1}
+.seg2 button[aria-checked=true]{background:transparent}
+@media (hover:hover) and (pointer:fine){.seg2 button[aria-checked=false]:hover{background:var(--pick)}}
+
+/* Ergebnis: beim Umschalten gleitet der Inhalt aus der Richtung des gewaehlten Teils herein */
+@keyframes pinR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes pinL{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+.hcard[data-dir="f"]>:is(.k,.big,.u,.hstats){animation:pinR .3s var(--ease-out) both}
+.hcard[data-dir="b"]>:is(.k,.big,.u,.hstats){animation:pinL .3s var(--ease-out) both}
+.hcard[data-dir]>.big{animation-delay:.03s}.hcard[data-dir]>.hstats{animation-delay:.06s}
+/* beim Oeffnen: die Seite kommt weich herein */
+@keyframes pin{from{opacity:0;transform:translateY(12px) scale(.994)}to{opacity:1;transform:none}}
+.hcard,.seg2{animation:pin .28s var(--ease-out) both}
+
+/* die grosse Zahl rollt zum neuen Wert (nur nach einem Tipp, nie beim Tippen oder Schieben); die echte Zahl bleibt fuer Vorleseprogramme darunter */
+.hcard .big{position:relative}
+.hcard .big.rolling,.hcard .big.rolling>span:not(.rollv){color:transparent!important}
+.rollv{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none}
+/* ein Tipp auf eine Laufzeit: die Ergebniskarte und die Leiste leuchten kurz auf */
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,168,107,0)}25%{box-shadow:0 0 0 5px rgba(198,168,107,.38)}100%{box-shadow:0 0 0 0 rgba(198,168,107,0)}}
+@keyframes pulseb{0%{box-shadow:var(--float-shadow),0 0 0 0 var(--pick)}25%{box-shadow:var(--float-shadow),0 0 0 6px var(--pickh)}100%{box-shadow:var(--float-shadow),0 0 0 0 var(--pick)}}
+.hcard.pulse{animation:pulse 1.3s ease both}
+.bbar.pulse{animation:pulseb 1.3s ease both}
+/* kopiert: ein Haken zeichnet sich auf dem Knopf */
+.okd{position:relative}
+.okd .rl,.okd>svg{opacity:0}
+.okd::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:7px;margin:-6px 0 0 -7px;border-left:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:rotate(-45deg);animation:tick .42s var(--spring) both}
+.bbar .cta.okd::after{width:18px;height:9px;margin:-7px 0 0 -9px;border-width:0 0 2.6px 2.6px}
+@keyframes tick{from{opacity:0;transform:rotate(-45deg) scale(.4)}to{opacity:1;transform:rotate(-45deg) scale(1)}}
+/* das Feld in Arbeit: seine Beschriftung wird dunkel */
+.lblw .s{transition:color .2s ease}
+.srow:focus-within .lblw .s,.field:focus-within .lblw .s{color:var(--label)}
+/* Auswahl mit dem Finger: die Markierung folgt dem Finger */
+.chip.sl{box-shadow:inset 0 0 0 1.5px var(--tint)}
+.opt.sl{background:var(--pickh);box-shadow:inset 0 0 0 1.5px var(--label)}
+.opt{transition:transform .16s var(--ease-out),background-color .22s ease,box-shadow .22s ease}
+.opt:active{background:var(--pickh);transform:scale(.97);box-shadow:inset 0 0 0 1.5px var(--label)}
+@media (hover:hover) and (pointer:fine){
+  .opt:hover{background:var(--pickh);transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--label),0 10px 24px rgba(0,0,0,.14)}
+  .opt[aria-pressed="true"]:hover{background:var(--card);box-shadow:inset 0 0 0 2px var(--label),0 10px 24px rgba(0,0,0,.14)}
+}
+/* Fenster: gehen schneller als sie kommen; am Handy laesst sich das Blatt nach unten wegziehen */
+@keyframes mout{to{opacity:0}}
+@keyframes mdown{to{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes msheetout{to{transform:translateY(100%)}}
+.modal.closing,.sheet.closing{animation:mout .2s ease both}
+.modal.closing .mbox,.sheet.closing .box{animation:mdown .18s ease-out both}
+.mbox{transition:transform .3s var(--ease-drawer)}
+@media (max-width:759px){
+  .modal.closing .mbox,.sheet.closing .box{animation:msheetout .22s var(--ease-drawer) both}
+  .mbox{animation-timing-function:var(--ease-drawer);animation-duration:.4s}
+}
+@media (prefers-reduced-motion:reduce){
+  .seg2::before,.rl,.opt,.mbox,.trow{transition:none!important}
+  .hcard[data-dir]>*,.hcard,.seg2,.hcard.pulse,.bbar.pulse,.okd::after,.modal.closing .mbox,.sheet.closing .box{animation:none!important}
+  :is(.tb-btn,.xbtn,.chip,.round-btn,.stepper button,.seg2 button,.bbar .cta,.lbtn,.mclose,.btt,#sheetDone,.trow,.opt):active,.opt:hover,:is(.tb-btn,.xbtn):hover{transform:none!important}
+}
+
+/* Plus und Minus (08.12.2026): antworten wie die Knoepfe im Lab. Druck kehrt die Farbe um, Halten wiederholt und bleibt dunkel,
+   jeder Schritt laesst die Zahl im Feld kurz aufleuchten, am Ende des Bereichs wird der Knopf blass. Groesser am Computer. */
+.round-btn,.stepper button{position:relative;transition:transform .16s var(--ease-out),background-color .16s ease,color .16s ease,box-shadow .2s ease,opacity .2s ease}
+.round-btn svg,.stepper button svg{transition:transform .16s var(--ease-out)}
+:is(.round-btn,.stepper button):not([aria-disabled=true]):active,:is(.round-btn,.stepper button).holding{background:var(--tint)!important;color:var(--on-tint)!important;box-shadow:inset 0 0 0 1.5px var(--tint);transform:scale(.92);transition:transform .09s ease-out,background-color .06s,color .06s}
+:is(.round-btn,.stepper button).holding svg{transform:scale(1.15)}
+@media (hover:hover) and (pointer:fine){
+  :is(.round-btn,.stepper button):not([aria-disabled=true]):hover{background:var(--tint);color:var(--on-tint)}
+  :is(.round-btn,.stepper button):not([aria-disabled=true]):hover svg{transform:scale(1.12)}
+  :is(.round-btn,.stepper button):not([aria-disabled=true]):hover:active{transform:scale(.92)}
+}
+:is(.round-btn,.stepper button)[aria-disabled=true]{opacity:.32;cursor:default}
+.stepper{overflow:hidden}
+@media (min-width:900px) and (pointer:fine){.round-btn{width:28px;height:28px}.round-btn svg{width:11px;height:11px}.stepper{height:28px}.stepper button{width:30px;height:28px}}
+input.bump{color:var(--tint);transition:color 0s}
+input{transition:color .35s ease}
+@media (prefers-reduced-motion:reduce){:is(.round-btn,.stepper button):active,:is(.round-btn,.stepper button).holding,:is(.round-btn,.stepper button):hover,:is(.round-btn,.stepper button) svg{transform:none!important}}
+
+/* Sichern und teilen (08.12.2026, wie im Commission Lab): Kopfzeile, Zeilen mit dunklem Zeichen, Titel und Zeile darunter, feine Trennlinien */
+.sbox{gap:0;padding:14px 0 10px}
+.sbox .shead{margin:0 52px 6px;text-align:center;font:500 13px var(--font);letter-spacing:.02em;color:var(--label2)}
+.sbox .mclose{top:4px;right:6px}
+.sact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;width:100%;min-height:64px;padding:10px 22px;text-align:start;background:transparent;box-shadow:none;border-radius:0;position:relative}
+.sact+.sact::before{content:"";position:absolute;top:0;left:72px;right:0;height:1px;background:var(--sep)}
+.sact .ico{display:grid;place-items:center;width:34px;height:34px;border-radius:2px;background:var(--tint);color:var(--on-tint)}
+.sact.quiet .ico{background:var(--label2);color:var(--card)}
+.sact .lblw2{display:flex;flex-direction:column;min-width:0}
+.sact .t{font-size:17px;line-height:1.25;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sact .s{margin-top:2px;font-size:13px;line-height:1.3;color:var(--label2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sact:active,.sact.sl{background:var(--pickh);box-shadow:inset 0 0 0 1.5px var(--label);transform:none}
+@media (hover:hover) and (pointer:fine){.sact:hover{background:var(--pickh);box-shadow:inset 0 0 0 1.5px var(--label);transform:none}}
+@media (min-width:760px){.sbox{max-width:440px}}
+@media (max-width:759px){.sbox{padding-top:26px}.sbox .mclose{top:10px}.sact{min-height:68px;padding:10px max(20px,env(safe-area-inset-left))}}
+/* PDF und Excel: am Handy halbe-halbe; in groesseren Fenstern groesser und ueber die ganze Breite halbe-halbe */
+.xrow{grid-template-columns:1fr 1fr!important}
+@media (min-width:760px){.xrow{max-width:none!important;gap:12px}.xbtn{height:52px!important;min-height:52px;font-size:12px}.xbtn svg{width:17px;height:17px}}
+@media (min-width:900px){.xrow{gap:14px;margin-top:16px}.xbtn{height:56px!important;font-size:13px!important;letter-spacing:.16em}.xbtn svg{width:18px;height:18px}}
+
+.sact .ico svg{opacity:1}
+
+/* Seitenleiste am Computer und Tablet quer (08.12.2026): steht fest, bewegt sich nie, passt in die Fensterhoehe.
+   Wird es zu eng, wird sie stufenweise dichter (f1 Abstaende, f2 Chips in einer Reihe, f3 Hinweise unter den Feldern weg), danach etwas kleiner;
+   erst wenn auch das nicht reicht, darf sie in sich rollen. Gemessen fuer 1024x768 bis 2560x1440. */
+@media (min-width:900px){
+  .layout{grid-template-columns:368px minmax(0,1fr)!important}
+  .side{position:fixed!important;left:0;top:var(--tbh,72px)!important;bottom:auto;width:368px;height:calc(100vh - var(--tbh,72px))!important;height:calc(100dvh - var(--tbh,72px))!important;align-self:stretch!important;overflow:hidden!important;z-index:6;overscroll-behavior:contain}
+  .side.scroll{overflow-y:auto!important}
+  .vfoot{margin-left:368px}
+  .side.f1{padding-top:20px;padding-bottom:12px}
+  .side.f1 .group{margin-bottom:18px}
+  .side.f1 .group-h{padding-bottom:6px}
+  .side.f1 .foot{padding-top:4px;font-size:12px;line-height:1.38}
+  .side.f1 .chips{margin-top:4px}
+  .side.f1 .sub-row{padding-bottom:8px}
+  .side.f2 .chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .side.f2 .chip{padding:0;letter-spacing:.03em;min-width:0}
+  .side.f2 .chip .eu{display:none}
+  .side.f3 .foot.sample,.side.f3 .foot[data-i="footN"]{display:none}
+  .side.f3 .group{margin-bottom:14px}
+}
+
+/* Kopfzeile wie im Commission Lab (08.12.2026): ab Tablet Sprache als Feld mit vollem Namen, Zuruecksetzen, Kopieren, Exportieren */
+.lbtn .lfull{display:none}
+@media (min-width:760px){
+  .tb-btn{display:flex;align-items:center;gap:7px}
+  .lbtn{background:var(--top-chip);color:var(--top-fg);height:30px;min-height:30px;margin:0;padding:0 12px 0 13px;border-radius:2px;font:600 11px var(--font);letter-spacing:.12em}
+  .lbtn .lc{border-bottom:0;padding:0;gap:10px}
+  .lbtn #langCode{display:none}.lbtn .lfull{display:inline}
+  @media (hover:hover) and (pointer:fine){.lbtn:hover{background:var(--top-fg);color:var(--topbar)}}
+  .lbtn[aria-expanded="true"]{background:var(--top-fg);color:var(--topbar)}
+}
+@media (min-width:900px){.lbtn{font-size:12px}}
+@media (pointer:coarse) and (min-width:760px){.lbtn,.tb-btn{height:40px;min-height:40px;margin:0}}
+@media (min-width:760px) and (max-width:899px){.toolbar{gap:8px}.tb-btn,.lbtn{padding:0 10px;letter-spacing:.1em}.tb-btn svg{display:none}}
+
+/* Menues: auf Handy und Tablet gleiten sie von unten herauf (kein Aufspringen), mit "Abbrechen" darunter wie im Commission Lab;
+   am Computer gleiten sie unter ihrem Knopf auf. Schliessen geht schneller als oeffnen. */
+.mcancel{display:none}
+@keyframes sheetUp{from{transform:translateY(calc(100% + 90px))}to{transform:none}}
+@keyframes sheetDown{to{transform:translateY(calc(100% + 90px))}}
+@keyframes ddIn{from{opacity:0;transform:translateY(-10px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes ddOut{to{opacity:0;transform:translateY(-6px)}}
+@media (max-width:899px){
+  #shareDlg,#langDlg{flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:0 max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+  #shareDlg .mbox,#langDlg .mbox{width:100%;max-width:560px;border-radius:4px;padding-bottom:12px;animation:sheetUp .44s var(--ease-drawer) both}
+  #langDlg .mbox{padding:28px 18px 18px}
+  #shareDlg .mclose,#langDlg .mclose{display:none}
+  #shareDlg .shead{margin:0 16px 6px}
+  .mcancel{display:block;width:100%;max-width:560px;height:56px;border:0;border-radius:4px;background:var(--card);color:var(--label);font:600 13px var(--font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;animation:sheetUp .44s var(--ease-drawer) .03s both;transition:transform .16s var(--ease-out),background-color .2s ease}
+  .mcancel:active{transform:scale(.97);background:var(--pickh)}
+  #shareDlg.closing .mbox,#langDlg.closing .mbox,#shareDlg.closing .mcancel,#langDlg.closing .mcancel{animation:sheetDown .26s var(--ease-drawer) both}
+}
+@media (min-width:900px){
+  #shareDlg,#langDlg{display:block;padding:0;background:rgba(11,11,11,.12);-webkit-backdrop-filter:none;backdrop-filter:none}
+  #shareDlg[hidden],#langDlg[hidden]{display:none}
+  #shareDlg .mbox,#langDlg .mbox{position:fixed;top:var(--dd-top,80px);right:var(--dd-right,24px);width:min(400px,calc(100vw - 48px));max-width:none;border-radius:2px;transform-origin:top right;animation:ddIn .24s var(--ease-out) both;box-shadow:0 18px 50px rgba(0,0,0,.22),0 0 0 1px var(--sep)}
+  #langDlg .mbox{width:340px;padding:20px 18px 18px}
+  #langDlg .mbox h2{font-size:19px}
+  #shareDlg.closing .mbox,#langDlg.closing .mbox{animation:ddOut .14s ease-in both}
+}
+@media (prefers-reduced-motion:reduce){#shareDlg .mbox,#langDlg .mbox,.mcancel,#shareDlg.closing .mbox,#langDlg.closing .mbox{animation:mfade .16s ease-out both!important}}
+
+/* Finger auf Tablet quer (08.12.2026, volle Pruefung): Ziele 36 px statt 30, die Seitenleiste passt sich weiter selbst ein */
+@media (pointer:coarse) and (min-width:900px){.chip{height:36px}.round-btn{width:36px;height:36px}.stepper{height:36px}.stepper button{width:40px;height:36px}.seg2 button{min-height:40px}}
+/* sehr schmale Handys: Plus/Minus der Annahmen 4 px schmaler, damit "pro m² und Monat" ganz bleibt */
+@media (pointer:coarse) and (max-width:374px){.stepper button{width:40px}}
 
 /* Firmenname: beide Woerter semibold (V15, von Oz gewaehlt 05.12.2026) */
 .tb-brand b,.brand,.vfoot b{font-weight:600}
@@ -580,13 +775,14 @@ button:focus-visible,.trow:focus-visible,input:focus-visible{outline:2px solid v
 <header class="toolbar" id="toolbar">
   <div class="tb-logo"><img src="BOS_Logo.png" alt="BlackOak Solutions"></div>
   <div class="tb-brand"><small data-i="lab"></small><b><span class="w1">BlackOak</span> Solutions</b></div>
-  <button type="button" class="lbtn" id="langBtn" aria-haspopup="dialog" aria-expanded="false"><span class="lc"><span id="langCode">DE</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4 5 6.5 7.5 4"/></svg></span></button>
+  <button type="button" class="lbtn" id="langBtn" aria-haspopup="dialog" aria-expanded="false"><span class="lc"><span id="langCode">DE</span><span class="lfull" id="langFull">Deutsch</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4 5 6.5 7.5 4"/></svg></span></button>
   <div class="pill-select vsel" aria-hidden="true">
     <select id="lang" tabindex="-1" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option></select>
     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4 5 6.5 7.5 4"/></svg>
   </div>
   <button class="tb-btn" id="resetTop" type="button"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5V5H5"/></svg><span data-i="reset"></span></button>
-  <button class="tb-btn primary" id="copyTop" type="button"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span data-i="copy"></span></button>
+  <button class="tb-btn" id="copyTop" type="button"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span data-i="copyS"></span></button>
+  <button class="tb-btn primary" id="exportTop" type="button" aria-haspopup="dialog"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M5 4.6 8 1.8l3 2.8"/><path d="M5.2 7H4a1.5 1.5 0 0 0-1.5 1.5v4.7A1.5 1.5 0 0 0 4 14.7h8a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 12 7h-1.2"/></svg><span data-i="export"></span></button>
 </header>
 
 <noscript><p style="padding:24px;font:16px sans-serif">Dieser Rechner braucht JavaScript. · This calculator needs JavaScript.</p></noscript>
@@ -609,7 +805,7 @@ button:focus-visible,.trow:focus-visible,input:focus-visible{outline:2px solid v
     </div>
     <div class="xrow" id="xrow" hidden>
       <button type="button" class="xbtn" id="xPdf"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 2h5.5L13 5.5V14H4z"/><path d="M9.5 2v3.5H13"/></svg><span data-i="pdf"></span></button>
-      <button type="button" class="xbtn" id="xApp" hidden style="grid-column:1/-1;order:3"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="8.5" rx="1.5"/><path d="M6 14h4"/></svg><span></span></button>
+      
       <button type="button" class="xbtn" id="xXls"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 6.5h11M2.5 10h11M6.5 2.5v11"/></svg><span data-i="xls"></span></button>
     </div>
   </section>
@@ -755,9 +951,20 @@ button:focus-visible,.trow:focus-visible,input:focus-visible{outline:2px solid v
   <div><span id="b1l"></span><b class="num" id="b1v"></b></div>
   <div><span data-i="gN"></span><b class="num" id="b2v"></b></div>
   <div class="grow"><span id="b3l"></span><b class="num" id="b3v"></b></div>
-  <button type="button" class="cta" id="copyBar" aria-label="Kopieren / Copy"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button>
+  <button type="button" class="cta" id="shareBar" aria-haspopup="dialog" aria-label="Sichern und teilen / Save and share"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M5 4.6 8 1.8l3 2.8"/><path d="M5.2 7H4a1.5 1.5 0 0 0-1.5 1.5v4.7A1.5 1.5 0 0 0 4 14.7h8a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 12 7h-1.2"/></svg></button>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="modal" id="shareDlg" hidden>
+  <div class="mbox sbox" role="dialog" aria-modal="true" aria-labelledby="shareH" tabindex="-1">
+    <p class="shead" id="shareH" data-i="exportHead"></p>
+    <button type="button" class="mclose" id="shareX" aria-label="Schließen / Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    <button type="button" class="opt sact" id="sPdf"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.8h5.5L13 5.3v8.9H4z"/><path d="M9.3 1.8v3.6H13"/><path d="M6.3 9h4.4M6.3 11.4h3"/></svg></span><span class="lblw2"><span class="t" data-i="sPdf"></span><span class="s" data-i="sPdfSub"></span></span></button>
+    <button type="button" class="opt sact" id="sXls"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.3" y="2.8" width="11.4" height="10.4" rx="1.2"/><path d="M2.3 6.3h11.4M2.3 9.8h11.4M6.2 2.8v10.4"/></svg></span><span class="lblw2"><span class="t" data-i="sXls"></span><span class="s" data-i="sXlsSub"></span></span></button>
+    <button type="button" class="opt sact" id="sCopy"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></span><span class="lblw2"><span class="t" data-i="sCopy"></span><span class="s" data-i="sCopySub"></span></span></button>
+    <button type="button" class="opt sact quiet" id="sApp" hidden><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="8.5" rx="1.3"/><path d="M5.5 14h5M8 11.5V14"/></svg></span><span class="lblw2"><span class="t" data-i="appInstall" id="sAppT"></span><span class="s" data-i="sAppSub"></span></span></button>
+  </div>
+  <button type="button" class="mcancel" id="shareDlgCancel" data-i="cancel"></button>
+</div>
 <div class="modal" id="langDlg" hidden>
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="langH" tabindex="-1">
     <p class="eyebrow" data-i="langEye"></p>
@@ -766,6 +973,7 @@ button:focus-visible,.trow:focus-visible,input:focus-visible{outline:2px solid v
     <button type="button" class="opt" data-l="de" aria-pressed="false"><span class="tag">DE</span><span><span class="t">Deutsch</span><span class="s">German</span></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3L14 5.5"/></svg></button>
     <button type="button" class="opt" data-l="en" aria-pressed="false"><span class="tag">EN</span><span><span class="t">English</span><span class="s">Englisch</span></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3L14 5.5"/></svg></button>
   </div>
+  <button type="button" class="mcancel" id="langDlgCancel" data-i="cancel"></button>
 </div>
 <button type="button" class="btt" id="btt" aria-label="Nach oben / Back to top"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="21"/><circle class="fg" cx="22" cy="22" r="21"/></svg><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="position:relative"><path d="M7 11.5V2.5M3 6.5l4-4 4 4"/></svg></button>
 <div class="sheet" id="sheet" hidden>
@@ -816,7 +1024,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
   var KEY='blackoak-wohnungsankauf-v4-black';
   var TX={de:{
     lab:'Wohnungsankauf Lab',title:'Wohnungsankauf-Rechner',sub:'Der richtige Kaufpreis.',
-    fwd:'Preis → Miete',rev:'Miete → Preis',reset:'Zurücksetzen',copy:'Ergebnis kopieren',
+    fwd:'Preis → Miete',rev:'Miete → Preis',reset:'Zurücksetzen',copy:'Ergebnis kopieren',export:'Exportieren',copyS:'Kopieren',cancel:'Abbrechen',exportHead:'Sichern und teilen',sPdf:'Als PDF sichern',sPdfSub:'Einseitiger Bericht',sXls:'Als Excel sichern',sXlsSub:'Mit Formeln',sCopy:'Zusammenfassung kopieren',sCopySub:'Text für WhatsApp oder E-Mail',sAppSub:'In der Claude-Desktop-App',
     gKp:'Kaufpreis',kpt:'Kaufpreis',unitTot:'€ gesamt',gKalt:'Kaltmiete',kalt:'Kaltmiete pro m²',unitKalt:'€ / m²',
     sample:'Beispielwerte. Zahl antippen oder Leiste schieben.',gArea:'Größe',area:'Größe der Wohnung',subArea:'Wohnfläche',
     kp:'Kaufpreis pro m²',subKp:'Kaufpreis ÷ Größe',gN:'Laufzeit',months:'Monate',footN:'60 bis 360 Monate, also 5 bis 30 Jahre.',
@@ -831,7 +1039,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     addrPh:'Adresse der Wohnung',addr:'Adresse',date:'Datum',appInstall:'Als App installieren',appOpen:'App öffnen',pdf:'PDF erstellen',xls:'Excel erstellen',saved:'Datei erstellt',saveFail:'Speichern war nicht möglich',priceS:'Kaufpreis',totH:'Gesamt bei',byTerm:'nach Laufzeit',copied:'Ergebnis kopiert',resetDone:'Zurückgesetzt',app:'BlackOak Wohnungsankauf-Rechner',size:'Größe'
   },en:{
     lab:'Purchase Lab',title:'Apartment Purchase Calculator',sub:'The right price to pay.',
-    fwd:'Price → Rent',rev:'Rent → Price',reset:'Reset',copy:'Copy result',
+    fwd:'Price → Rent',rev:'Rent → Price',reset:'Reset',copy:'Copy result',export:'Export',copyS:'Copy',cancel:'Cancel',exportHead:'Save and share',sPdf:'Save as PDF',sPdfSub:'One-page report',sXls:'Save as Excel',sXlsSub:'With live formulas',sCopy:'Copy summary',sCopySub:'Text for WhatsApp or email',sAppSub:'In the Claude desktop app',
     gKp:'Purchase price',kpt:'Purchase price',unitTot:'€ total',gKalt:'Net rent',kalt:'Net rent per m²',unitKalt:'€ / m²',
     sample:'Sample values. Tap the number or drag the slider.',gArea:'Size',area:'Apartment size',subArea:'Living area',
     kp:'Price per m²',subKp:'price ÷ size',gN:'Term',months:'months',footN:'60 to 360 months, i.e. 5 to 30 years.',
@@ -881,9 +1089,9 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     $('ch-'+k).innerHTML=C[k].chips.map(function(v){return '<button type="button" class="chip" data-k="'+k+'" data-v="'+v+'" aria-pressed="false">'+C[k].chip(v)+'</button>';}).join('');
   });}
   function applyLang(){
-    setLoc();document.documentElement.lang=S.lang;document.title=t('app');$('lang').value=S.lang;if($('langCode'))$('langCode').textContent=S.lang.toUpperCase();
+    setLoc();document.documentElement.lang=S.lang;document.title=t('app');$('lang').value=S.lang;if($('langCode'))$('langCode').textContent=S.lang.toUpperCase();if($('langFull'))$('langFull').textContent=S.lang==='en'?'English':'Deutsch';
     Array.prototype.forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=t(e.dataset.i);});
-    $('rg-kpt').setAttribute('aria-label',t('kpt'));$('rg-kalt').setAttribute('aria-label',t('kalt'));$('rg-area').setAttribute('aria-label',t('area'));$('rg-n').setAttribute('aria-label',t('gN'));$('copyBar').setAttribute('aria-label',t('copy'));
+    $('rg-kpt').setAttribute('aria-label',t('kpt'));$('rg-kalt').setAttribute('aria-label',t('kalt'));$('rg-area').setAttribute('aria-label',t('area'));$('rg-n').setAttribute('aria-label',t('gN'));$('shareBar').setAttribute('aria-label',t('exportHead'));
     $('addr').placeholder=t('addrPh');$('addr').setAttribute('aria-label',t('addrPh'));$('addr').value=S.addr;
     chips();render();fitTitle();
   }
@@ -1061,16 +1269,29 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
   $('lang').addEventListener('change',function(){S.langSet=true;S.lang=$('lang').value==='en'?'en':'de';applyLang();});
   // Sprachfenster (wie im Honorarnote Lab): Karte am Computer, Blatt von unten am Handy; Esc, Tippen daneben und X schliessen
   var langLast=null;
-  function langOpen(){langLast=document.activeElement;var d=$('langDlg');[].forEach.call(d.querySelectorAll('.opt'),function(o){o.setAttribute('aria-pressed',String(o.getAttribute('data-l')===S.lang));});
+  function anchorDD(d,btn){if(btn&&matchMedia('(min-width:900px)').matches){var r=btn.getBoundingClientRect();d.style.setProperty('--dd-top',Math.round(r.bottom+8)+'px');d.style.setProperty('--dd-right',Math.max(12,Math.round(innerWidth-r.right))+'px');}}
+  function langOpen(){anchorDD($('langDlg'),$('langBtn'));langLast=document.activeElement;var d=$('langDlg');[].forEach.call(d.querySelectorAll('.opt'),function(o){o.setAttribute('aria-pressed',String(o.getAttribute('data-l')===S.lang));});
     d.hidden=false;$('langBtn').setAttribute('aria-expanded','true');var on=d.querySelector('.opt[aria-pressed="true"]');(on||d.querySelector('.mbox')).focus({preventScroll:true});}
-  function langClose(){var d=$('langDlg');if(d.hidden)return;d.hidden=true;$('langBtn').setAttribute('aria-expanded','false');if(langLast&&langLast.focus)langLast.focus({preventScroll:true});}
+  function langClose(){var d=$('langDlg');if(d.hidden||d.classList.contains('closing'))return;closeAnim(d);$('langBtn').setAttribute('aria-expanded','false');if(langLast&&langLast.focus)langLast.focus({preventScroll:true});}
   $('langBtn').addEventListener('click',langOpen);
+  // Sichern und teilen (wie im Commission Lab): PDF, Excel, Zusammenfassung, App
+  var shareLast=null;
+  function shareOpen(){anchorDD($('shareDlg'),$('exportTop'));shareLast=document.activeElement;var d=$('shareDlg'),na=$('xrow').hidden;$('sPdf').hidden=na;$('sXls').hidden=na;
+    d.hidden=false;$('exportTop').setAttribute('aria-expanded','true');var f=d.querySelector('.sact:not([hidden])');(f||d.querySelector('.mbox')).focus({preventScroll:true});}
+  function shareClose(){var d=$('shareDlg');if(d.hidden||d.classList.contains('closing'))return;closeAnim(d);$('exportTop').setAttribute('aria-expanded','false');if(shareLast&&shareLast.focus)shareLast.focus({preventScroll:true});}
+  $('exportTop').addEventListener('click',shareOpen);$('shareBar').addEventListener('click',shareOpen);
+  $('shareX').addEventListener('click',shareClose);$('shareDlgCancel').addEventListener('click',shareClose);$('langDlgCancel').addEventListener('click',function(){langClose();});
+  window.addEventListener('resize',function(){if(!$('shareDlg').hidden)anchorDD($('shareDlg'),$('exportTop'));if(!$('langDlg').hidden)anchorDD($('langDlg'),$('langBtn'));});
+  $('shareDlg').addEventListener('click',function(e){if(e.target===$('shareDlg'))shareClose();});
+  $('sPdf').addEventListener('click',function(){shareClose();doExport('pdf');});
+  $('sXls').addEventListener('click',function(){shareClose();doExport('xlsx');});
+  $('sCopy').addEventListener('click',function(){shareClose();copy();});
   $('langX').addEventListener('click',langClose);
   $('langDlg').addEventListener('click',function(e){if(e.target===$('langDlg'))langClose();var o=e.target.closest('.opt');if(o){var v=o.getAttribute('data-l');if(v!==S.lang){$('lang').value=v;$('lang').dispatchEvent(new Event('change'));}langClose();}});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){langClose();if(!$('sheet').hidden)$('sheet').hidden=true;}
-    if(e.key==='Tab'&&!$('langDlg').hidden){var f=[].slice.call($('langDlg').querySelectorAll('button'));var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){langClose();shareClose();if(!$('sheet').hidden)closeAnim($('sheet'));}
+    var od=!$('langDlg').hidden?$('langDlg'):!$('shareDlg').hidden?$('shareDlg'):null;if(e.key==='Tab'&&od){var f=[].slice.call(od.querySelectorAll('button:not([hidden])'));var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
   // kurzes Tippgefuehl wie auf der Website, nur bei einem Tipp und nur wo das Geraet es kann
-  document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('.chip,.round-btn,.stepper button,.seg2 button,.trow,.opt,.bbar .cta')){try{if(navigator.vibrate&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))navigator.vibrate(8);}catch(x){}}});
+  // Tippgefuehl: siehe haptic() unten
   // Nach oben mit Goldring (Computer)
   (function(){var b=$('btt'),fg=b.querySelector('.fg'),C=2*Math.PI*21,q=false;fg.style.strokeDasharray=C;
     function upd(){q=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight,y=window.scrollY||h.scrollTop,p=max>0?Math.min(1,y/max):0;fg.style.strokeDashoffset=String(C*(1-p));b.classList.toggle('on',y>600);}
@@ -1083,7 +1304,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
   function copy(){
     if(!last)return;
     var manual=function(){$('sheetText').value=last;$('sheet').hidden=false;$('sheetText').focus();$('sheetText').select();};
-    var done=function(){toast(t('copied'));};
+    var done=function(){toast(t('copied'));['copyTop'].forEach(function(id){var x=$(id);if(!x)return;x.classList.remove('okd');void x.offsetWidth;x.classList.add('okd');clearTimeout(x._okt);x._okt=setTimeout(function(){x.classList.remove('okd');},1200);});};
     // 1. Karte und Text zusammen, 2. Karte ueber die Auswahl, 3. nur Text, 4. Text zum Markieren
     var plain=function(){try{navigator.clipboard.writeText(last).then(done,manual);}catch(e){manual();}};
     var viaSel=function(){try{var d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0;width:640px;background:#fff';d.innerHTML=lastHtml;document.body.appendChild(d);
@@ -1093,9 +1314,109 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
       else if(lastHtml)viaSel();else plain();}catch(e){viaSel();}
   }
   $('resetTop').addEventListener('click',reset);$('resetBottom').addEventListener('click',reset);
-  $('copyTop').addEventListener('click',copy);$('copyBar').addEventListener('click',copy);
-  $('sheetDone').addEventListener('click',function(){$('sheet').hidden=true;});
-  $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))$('sheet').hidden=true;});
+  $('copyTop').addEventListener('click',copy);
+  $('sheetDone').addEventListener('click',function(){closeAnim($('sheet'));});
+  // ===== Honorarnote Lab, Stand 08.12.2026: Haptik, Finger-Gesten, rollende Zahl, Haken, Halten zum Wiederholen =====
+  var noMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // kurzer Tick in der Hand: Vibration wo der Browser sie hat, am iPhone der Tick eines System-Schalters (wie im Lab)
+  var hLab=null;
+  function haptic(){try{if(navigator.vibrate){navigator.vibrate(8);return;}}catch(e){}
+    try{if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))return;if(!hLab){hLab=document.createElement('label');hLab.setAttribute('aria-hidden','true');hLab.style.cssText='position:fixed;left:-200px;top:-200px;opacity:0;pointer-events:none';
+      var hi=document.createElement('input');hi.type='checkbox';hi.setAttribute('switch','');hi.tabIndex=-1;hLab.appendChild(hi);document.body.appendChild(hLab);}hLab.click();}catch(e){}}
+  window.__haptic=haptic;
+  // Aufschrift der Text-Knoepfe rollt: Klasse an die Schrift
+  [].forEach.call(document.querySelectorAll('.tb-btn>span[data-i],.xbtn>span[data-i]'),function(s){s.classList.add('rl');});
+  // Umschalter: Stellung fuer den gleitenden Teil, Richtung fuer das Hereingleiten
+  var lastMode=S.mode,lastHead=null,armRoll=false;
+  function seg(){var g=document.querySelector('.seg2');if(g)g.setAttribute('data-m',S.mode);}
+  function afterRender(){
+    var hc=document.querySelector('.hcard'),hb=$('hBig');seg();
+    if(S.mode!==lastMode){if(!noMotion){hc.removeAttribute('data-dir');void hc.offsetWidth;hc.setAttribute('data-dir',S.mode==='rev'?'f':'b');}lastMode=S.mode;lastHead=headVal();armRoll=false;return;}
+    var v=headVal();if(armRoll&&!noMotion&&lastHead!=null&&v!=null&&Math.abs(v-lastHead)>0.004)rollBig(hb,lastHead,v);
+    armRoll=false;lastHead=v;}
+  function headVal(){var r=S.mode==='fwd'?BO.forward(S.kp,S.nk,S.rl,S.n):BO.reverse(S.kalt,S.nk,S.rl,S.n);var h=S.mode==='fwd'?r.kalt:r.kp;return (S.mode==='fwd'||r.hmz>0)&&isFinite(h)?h:null;}
+  var rid=0;
+  function rollBig(el,from,to){var id=++rid,t0=null,ov=document.createElement('span');ov.className='rollv';ov.setAttribute('aria-hidden','true');
+    var col=getComputedStyle(el).color;ov.style.color=col;el.appendChild(ov);el.classList.add('rolling');
+    function step(t){if(id!==rid||!ov.isConnected){ov.remove();if(id===rid)el.classList.remove('rolling');return;}if(t0==null)t0=t;var k=Math.min(1,(t-t0)/520),e=1-Math.pow(1-k,3);
+      if(k>=1){ov.remove();el.classList.remove('rolling');return;}ov.innerHTML=big(from+(to-from)*e);requestAnimationFrame(step);}
+    ov.innerHTML=big(from);requestAnimationFrame(step);}
+  // render() wird nur umhuellt, die Rechnung bleibt unberuehrt
+  var render0=render;render=function(skip){render0(skip);try{afterRender();}catch(e){}};
+  // nur ein Tipp (Chip, Plus/Minus, Laufzeit) laesst die Zahl rollen; Tippen und Schieben nicht
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.chip,.round-btn,.stepper button,.trow');if(!b||b._rep)return;armRoll=true;haptic();
+    if(b.classList.contains('trow')&&!noMotion){[document.querySelector('.hcard'),$('bbar')].forEach(function(x){if(!x)return;x.classList.remove('pulse');void x.offsetWidth;x.classList.add('pulse');setTimeout(function(){x.classList.remove('pulse');},1400);});}},true);
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.seg2 button,.opt,.bbar .cta,.lbtn,#exportTop'))haptic();});
+  // Halten auf Plus/Minus wiederholt (wie im Commission Lab): nach 0,42 s, dann immer schneller
+  [].forEach.call(document.querySelectorAll('[data-d]'),function(b){var t1=0,iv=0,n=0;
+    function stop(){clearTimeout(t1);clearInterval(iv);t1=iv=0;b.classList.remove('holding');}
+    function tick(){var k=b.dataset.k,c=C[k];var before=S[k];set(k,BO.bump(S[k],Number(b.dataset.d),c.btn,c.min,c.max));if(S[k]!==before){n++;flash(k);if(n%3===0)haptic();}else{stop();haptic();}}
+    b.addEventListener('pointerdown',function(e){if(e.button>0)return;stop();n=0;b._rep=false;t1=setTimeout(function(){b._rep=true;b.classList.add('holding');tick();var d=110;iv=setInterval(function(){tick();},d);setTimeout(function(){if(iv){clearInterval(iv);iv=setInterval(tick,55);}},1400);},420);});
+    ['pointerup','pointerleave','pointercancel','blur'].forEach(function(ev){b.addEventListener(ev,stop);});
+    b.addEventListener('contextmenu',function(e){e.preventDefault();});
+    b.addEventListener('click',function(e){if(b._rep){b._rep=false;e.stopImmediatePropagation();e.preventDefault();}},true);});
+  function flash(k){var el=$('in-'+k);if(!el||noMotion)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');clearTimeout(el._bt);el._bt=setTimeout(function(){el.classList.remove('bump');},90);}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-d]');if(b&&!b._rep)setTimeout(function(){flash(b.dataset.k);},0);});
+  function limits(){[].forEach.call(document.querySelectorAll('[data-d]'),function(b){var k=b.dataset.k,c=C[k],d=Number(b.dataset.d);var at=d<0?S[k]<=c.min+1e-9:S[k]>=c.max-1e-9;
+    if(at)b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled');});}
+  var render1=render;render=function(skip){render1(skip);try{limits();}catch(e){}};
+  // Finger ueber den Umschalter oder eine Chip-Reihe ziehen: jeder neue Teil wird gewaehlt, mit Tick
+  function slideRow(row,sel){var on=false,x0=0,y0=0,dead=false;
+    row.addEventListener('touchstart',function(e){on=false;dead=false;if(e.touches.length!==1){dead=true;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+    row.addEventListener('touchmove',function(e){if(dead)return;var t=e.touches[0],dx=Math.abs(t.clientX-x0),dy=Math.abs(t.clientY-y0);
+      if(!on){if(dx<8&&dy<8)return;if(dy>=dx){dead=true;return;}on=true;}
+      if(e.cancelable)e.preventDefault();var el=document.elementFromPoint(t.clientX,t.clientY);el=el&&el.closest?el.closest(sel):null;
+      if(el&&row.contains(el)&&el.getAttribute('aria-pressed')!=='true'&&el.getAttribute('aria-checked')!=='true')el.click();},{passive:false});
+    row.addEventListener('touchend',function(e){if(on&&e.cancelable)e.preventDefault();on=false;});}
+  var sg=document.querySelector('.seg2');if(sg)slideRow(sg,'button');
+  [].forEach.call(document.querySelectorAll('.chips'),function(r){slideRow(r,'.chip');});
+  // im Sprachfenster: Finger ueber die Wahl ziehen, die Markierung folgt, loslassen waehlt (wie im Lab)
+  ['langDlg','shareDlg'].forEach(function(mid){var md=$(mid),cur=null,on=false,x0=0,y0=0,box=null;
+    function mark(o){if(o===cur)return;if(cur)cur.classList.remove('sl');cur=o;if(o){o.classList.add('sl');haptic();}}
+    function at(t){var e=document.elementFromPoint(t.clientX,t.clientY);return e&&e.closest?e.closest('.opt'):null;}
+    md.addEventListener('touchstart',function(e){on=false;if(e.touches.length!==1){box=null;return;}var o=at(e.touches[0]);box=o?o.closest('.mbox'):null;if(!box)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+    md.addEventListener('touchmove',function(e){if(!box)return;var t=e.touches[0];if(!on){if(Math.abs(t.clientX-x0)+Math.abs(t.clientY-y0)<7)return;on=true;}if(e.cancelable)e.preventDefault();mark(at(t));},{passive:false});
+    function end(e){var o=cur,was=on;if(cur)cur.classList.remove('sl');cur=null;on=false;box=null;if(was){if(e&&e.cancelable)e.preventDefault();if(o&&e&&e.type==='touchend')o.click();}}
+    md.addEventListener('touchend',end);md.addEventListener('touchcancel',end);});
+  // Fenster gehen weich und schneller als sie kommen
+  function closeAnim(el,done){if(noMotion||el.hidden){el.hidden=true;el.classList.remove('closing');if(done)done();return;}
+    el.classList.add('closing');var fin=function(){el.removeEventListener('animationend',ae);clearTimeout(tm);el.classList.remove('closing');el.hidden=true;if(done)done();};
+    var ae=function(ev){if(ev.target===el)fin();};el.addEventListener('animationend',ae);var tm=setTimeout(fin,260);}
+  window.__closeAnim=closeAnim;
+  // am Handy das Sprachblatt nach unten wegziehen: 90 px oder ein schneller Wisch (wie im Lab)
+  [['langDlg',function(){langClose(true);}],['shareDlg',function(){shareClose();}]].forEach(function(pr){var bx=document.querySelector('#'+pr[0]+' .mbox'),y0=null,dy=0,tp=0,phone=matchMedia('(max-width:899px)');
+    bx.addEventListener('touchstart',function(e){if(!phone.matches||e.touches.length!==1||bx.scrollTop>0)return;if(e.target.closest&&e.target.closest('.opt,.mclose'))return;y0=e.touches[0].clientY;dy=0;tp=Date.now();},{passive:true});
+    bx.addEventListener('touchmove',function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0){bx.style.transform='';bx.style.transition='';return;}bx.style.transition='none';bx.style.transform='translateY('+dy+'px)';},{passive:true});
+    function end(){if(y0==null)return;y0=null;var go=dy>90||(dy>24&&dy/Math.max(1,Date.now()-tp)>0.45);bx.style.transition='';
+      if(go){bx.style.transform='translateY(100%)';setTimeout(function(){bx.style.transform='';},240);pr[1]();}else bx.style.transform='';dy=0;}
+    bx.addEventListener('touchend',end);bx.addEventListener('touchcancel',end);});
+
+  // Seitenleiste: fest stehen lassen und in die Fensterhoehe einpassen (nur am Computer und Tablet quer)
+  var sideMq=matchMedia('(min-width:900px)'),sideZ=[1,.96,.92,.88,.84,.8];
+  function fitSide(grow){var sd=document.querySelector('.side'),tb=$('toolbar');if(!sd)return;
+    if(tb)document.documentElement.style.setProperty('--tbh',Math.round(tb.getBoundingClientRect().height)+'px');
+    if(!sideMq.matches){sd.classList.remove('f1','f2','f3','scroll');[].forEach.call(sd.children,function(g){g.style.zoom='';});return;}
+    var over=function(){return sd.scrollHeight>sd.clientHeight+1;};
+    if(!grow&&!over())return;
+    var steps=[[],['f1'],['f1','f2'],['f1','f2','f3']],k,z;
+    sd.classList.remove('scroll');
+    [].forEach.call(sd.children,function(g){g.style.zoom='';});
+    for(k=0;k<steps.length;k++){sd.classList.remove('f1','f2','f3');steps[k].forEach(function(c){sd.classList.add(c);});if(!over())return;}
+    var gs=sd.children;for(z=1;z<sideZ.length;z++){for(var gi=0;gi<gs.length;gi++)gs[gi].style.zoom=sideZ[z];if(!over())return;}
+    sd.classList.add('scroll');}
+  window.__fitSide=fitSide;
+  var fsT=0;function fitSideSoon(){clearTimeout(fsT);fsT=setTimeout(function(){fitSide(true);},60);}
+  window.addEventListener('resize',fitSideSoon);
+  if(sideMq.addEventListener)sideMq.addEventListener('change',fitSideSoon);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitSide(true);});
+  window.addEventListener('load',function(){fitSide(true);});
+  // nach einer Eingabe nur enger machen, nie lockern: nichts springt unter dem Finger
+  var render3=render;render=function(skip){render3(skip);try{fitSide(false);}catch(e){}};
+  var applyLang0=applyLang;applyLang=function(){applyLang0.apply(this,arguments);try{fitSide(true);}catch(e){}};
+  fitSide(true);
+  render();
+
+  $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeAnim($('sheet'));});
   function onScroll(){$('toolbar').classList.toggle('scrolled',(window.scrollY||document.documentElement.scrollTop)>44);}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   if('ResizeObserver' in window){var rw=0;new ResizeObserver(function(){var w=$('chart').clientWidth;if(w!==rw){rw=w;drawChart();}}).observe($('chart'));}
@@ -1201,6 +1522,16 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     var all=parts.concat(cd,[end]),u=new Uint8Array(all.reduce(function(s,x){return s+x.length;},0)),p=0;all.forEach(function(x){u.set(x,p);p+=x.length;});return u;
   }
   function xesc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  // Excel-Kopf als ein Bild (08.12.2026): Logo, darunter nichts verschoben. Einrueckungen rechnet jedes Programm anders
+  // (Excel nach Schriftgroesse, LibreOffice fest), deshalb stehen Lab-Zeile und Schriftzug jetzt im Bild genau am selben Rand.
+  var HEADK=6,HEADH=40,HEADW=260;
+  function headPng(){try{var im=document.querySelector('.tb-logo img'),k=HEADK,cv=document.createElement('canvas');cv.width=HEADW*k;cv.height=HEADH*k;var g=cv.getContext('2d');
+    g.fillStyle='#000';g.fillRect(0,0,HEADH*k,HEADH*k);g.drawImage(im,0,0,HEADH*k,HEADH*k);
+    var x=(HEADH+12)*k;g.textBaseline='alphabetic';
+    g.fillStyle='#666561';g.font='500 '+(7.5*k)+'px Montserrat, "Century Gothic", sans-serif';
+    var lab=t('lab').toUpperCase(),cx=x;for(var i=0;i<lab.length;i++){g.fillText(lab[i],cx,9*k);cx+=g.measureText(lab[i]).width+1.1*k;}
+    g.fillStyle='#0B0B0B';g.font='600 '+(15*k)+'px Montserrat, "Century Gothic", sans-serif';g.fillText('BlackOak Solutions',x,37.5*k);
+    var b=atob(cv.toDataURL('image/png').split(',')[1]),u=new Uint8Array(b.length);for(var j=0;j<b.length;j++)u[j]=b.charCodeAt(j);return u;}catch(e){return null;}}
   function logoPng(){try{var im=document.querySelector('.tb-logo img'),cv=document.createElement('canvas');cv.width=cv.height=256;var g=cv.getContext('2d');
     g.fillStyle='#000';g.fillRect(0,0,256,256);g.drawImage(im,0,0,256,256);var b=atob(cv.toDataURL('image/png').split(',')[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}catch(e){return null;}}
   function buildXlsx(){
@@ -1215,7 +1546,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
       var fl=o.fill?ix(fills,'<fill><patternFill patternType="solid"><fgColor rgb="FF'+o.fill+'"/><bgColor indexed="64"/></patternFill></fill>'):0;
       var bd=ix(borders,'<border><left/><right/>'+sd('top',o.top)+sd('bottom',o.bot)+'<diagonal/></border>');
       var nf=o.nf?164+ix(nfs,o.nf):0;
-      xfs.push('<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fl+'" borderId="'+bd+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+(o.h||'left')+'" vertical="'+(o.v||'center')+'"'+(o.ind?' indent="'+o.ind+'"':'')+(o.wrap?' wrapText="1"':'')+'/></xf>');
+      xfs.push('<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fl+'" borderId="'+bd+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+(o.h||'left')+'" vertical="'+(o.v||'center')+'"'+(o.ind?' indent="'+o.ind+'"':'')+(o.wrap?' wrapText="1"':'')+(o.shrink?' shrinkToFit="1"':'')+'/></xf>');
       return cache[k]=xfs.length-1;}
     st({});
     var rows=[],merges=[],at={},COLS='BCDEF'.split('');
@@ -1228,11 +1559,11 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     var dateS=new Date().toLocaleDateString(loc,{day:'2-digit',month:'2-digit',year:'numeric'});
 
     gap(10);
-    line(17,{},{B:{v:t('lab').toUpperCase(),o:{sz:8,c:GREY,ind:7,v:'top'}},F:{v:dateS,o:{sz:8,c:GREY,h:'right',v:'top'}}});
-    line(23,{},{B:{v:'BlackOak Solutions',o:{sz:14,b:1,f:'Montserrat',ind:7,v:'bottom'}},F:{v:(fwd?t('fwd'):t('rev')).toUpperCase(),o:{sz:8,b:1,h:'right',v:'bottom'}}});
+    line(17,{},{B:{v:''},F:{v:dateS,o:{sz:8,c:GREY,h:'right',v:'top'}}});
+    line(23,{},{B:{v:''},F:{v:(fwd?t('fwd'):t('rev')).toUpperCase(),o:{sz:8,b:1,h:'right',v:'bottom'}}});
     line(9,{bot:[INK]});
     gap(18);
-    span(line(32,{},{B:{v:t('title').toUpperCase(),o:{sz:20,b:1}}}),'B','F');
+    span(line(32,{},{B:{v:t('title').toUpperCase(),o:{sz:18,b:1,shrink:1}}}),'B','F');
     span(line(18,{},{B:{v:S.addr||'',o:{sz:11,c:GREY}}}),'B','F');
     gap(12);
 
@@ -1323,7 +1654,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
       return '<c r="'+id+'" s="'+c.s+'"/>';}).join('')+'</row>';}).join('');
     function qa(s){return xesc(s).replace(/"/g,'&quot;');}
     var H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',O='http://schemas.openxmlformats.org/officeDocument/2006/relationships',K='http://schemas.openxmlformats.org/package/2006/';
-    var png=logoPng();
+    var png=headPng()||logoPng();
     var sheet=H+'<worksheet xmlns="'+M+'" xmlns:r="'+O+'"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/>'+
       '<cols><col min="1" max="1" width="2.6" customWidth="1"/><col min="2" max="2" width="42" customWidth="1"/><col min="3" max="3" width="12" customWidth="1"/><col min="4" max="4" width="19" customWidth="1"/><col min="5" max="5" width="19" customWidth="1"/><col min="6" max="6" width="22" customWidth="1"/><col min="7" max="7" width="2.6" customWidth="1"/></cols>'+
       '<sheetData>'+data+'</sheetData><mergeCells count="'+merges.length+'">'+merges.map(function(m){return '<mergeCell ref="'+m+'"/>';}).join('')+'</mergeCells>'+
@@ -1344,7 +1675,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     if(png){var DR='http://schemas.openxmlformats.org/drawingml/2006/';files.push(
       {name:'xl/worksheets/_rels/sheet1.xml.rels',data:H+'<Relationships xmlns="'+K+'relationships"><Relationship Id="rId1" Type="'+O+'/drawing" Target="../drawings/drawing1.xml"/></Relationships>'},
       {name:'xl/drawings/_rels/drawing1.xml.rels',data:H+'<Relationships xmlns="'+K+'relationships"><Relationship Id="rId1" Type="'+O+'/image" Target="../media/image1.png"/></Relationships>'},
-      {name:'xl/drawings/drawing1.xml',data:H+'<xdr:wsDr xmlns:xdr="'+DR+'spreadsheetDrawing" xmlns:a="'+DR+'main" xmlns:r="'+O+'"><xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>1</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="508000" cy="508000"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="BlackOak Solutions" descr="BlackOak Solutions"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="508000" cy="508000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>'},
+      {name:'xl/drawings/drawing1.xml',data:H+'<xdr:wsDr xmlns:xdr="'+DR+'spreadsheetDrawing" xmlns:a="'+DR+'main" xmlns:r="'+O+'"><xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>1</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="'+(HEADW*12700)+'" cy="'+(HEADH*12700)+'"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="BlackOak Solutions" descr="BlackOak Solutions"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+(HEADW*12700)+'" cy="'+(HEADH*12700)+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>'},
       {name:'xl/media/image1.png',data:png});}
     return zipStore(files);
   }
@@ -1365,8 +1696,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
       if(!d||!d.install||d.fs)return;
       return Promise.resolve(d.install.state()).then(function(st){
         if(st!=='available'&&st!=='installed')return;
-        var b=$('xApp');b.hidden=false;b.querySelector('span').dataset.i=st==='installed'?'appOpen':'appInstall';b.querySelector('span').textContent=t(b.querySelector('span').dataset.i);
-        b.addEventListener('click',function(){try{var p=st==='installed'&&d.install.open?d.install.open():d.install.request();if(p&&p.catch)p.catch(function(){});}catch(e){}});
+        var b=$('sApp'),tt=$('sAppT');b.hidden=false;tt.dataset.i=st==='installed'?'appOpen':'appInstall';tt.textContent=t(tt.dataset.i);
+        b.addEventListener('click',function(){shareClose();try{var p=st==='installed'&&d.install.open?d.install.open():d.install.request();if(p&&p.catch)p.catch(function(){});}catch(e){}});
       });
     }).catch(function(){});
   }else{$('xrow').hidden=false;}
