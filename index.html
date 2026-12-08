@@ -231,9 +231,9 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
   .tb-title{position:static;transform:none;opacity:1;font-size:13px;max-width:none}
   .tb-title small{display:block;font-size:11px;font-weight:500;color:var(--label2);letter-spacing:.02em}
   .tb-btn{display:flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:6px;font-size:13px;font-weight:500;background:var(--raised);box-shadow:0 0 0 .5px var(--sep),0 1px 1px rgba(0,0,0,.05)}
-  .tb-btn:hover{background:var(--fill)}
+  @media (hover:hover) and (pointer:fine){.tb-btn:hover{background:var(--fill)}}
   .tb-btn.primary{background:var(--tint);color:var(--on-tint);box-shadow:none}
-  .tb-btn.primary:hover{filter:brightness(1.08)}
+  @media (hover:hover) and (pointer:fine){.tb-btn.primary:hover{filter:brightness(1.08)}}
   .tb-btn:active{opacity:.7}
   .layout{display:grid;grid-template-columns:minmax(330px,368px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"side hero" "side rest";min-height:calc(100vh - 52px)}
   .side{grid-area:side;position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);overflow-y:auto;background:var(--side);border-inline-end:.5px solid var(--sep);padding-block:20px}
@@ -272,20 +272,20 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding:0;background:transparent;border-radius:0}
   .chip{height:22px;font-size:12px;font-weight:500;padding:0 9px;border-radius:5px;background:var(--fill)}
   .chip .eu{display:inline}
-  .chip:hover:not([aria-pressed=true]){background:var(--fill2)}
+  @media (hover:hover) and (pointer:fine){.chip:hover:not([aria-pressed=true]){background:var(--fill2)}}
   .chip[aria-pressed=true]{background:var(--tint);color:var(--on-tint);box-shadow:none}
   .stepper{height:22px;border-radius:5px;background:var(--raised);box-shadow:0 0 0 .5px var(--sep),0 1px 1px rgba(0,0,0,.05)}
   .stepper button{width:24px;height:22px}
   .stepper button svg{width:10px;height:10px}
   .trow{min-height:44px}
-  .trow:hover:not([aria-pressed=true]){background:var(--fill)}
+  @media (hover:hover) and (pointer:fine){.trow:hover:not([aria-pressed=true]){background:var(--fill)}}
   .trow .tv b{font-size:14px}
   .trow .tv .s{font-size:11px}
   .tick{font-size:11px}
   .srow.total .val{font-size:17px}
 }
 @media (min-width:1240px){.rest{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,background-color,color,box-shadow!important;scroll-behavior:auto!important}}
 .pill-select{position:relative;display:flex;align-items:center}
 .pill-select select{appearance:none;-webkit-appearance:none;background:var(--fill);border:0;border-radius:999px;height:32px;padding:0 28px 0 12px;font:inherit;font-size:15px;font-weight:600;color:var(--tint);cursor:pointer}
 .pill-select svg{position:absolute;right:11px;pointer-events:none;color:var(--tint)}
@@ -298,7 +298,7 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
 .xrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .xbtn{height:46px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-weight:600;color:var(--tint);display:flex;align-items:center;justify-content:center;gap:8px}
 .xbtn:active{opacity:.6}
-@media (min-width:900px){.toolbar{height:56px}.side{top:56px;height:calc(100vh - 56px)}.layout{min-height:calc(100vh - 56px)}.tb-brand{font-size:16px}.proj{height:34px;border-radius:9px;margin-top:14px}.proj input{font-size:15px}.xrow{max-width:340px}.xbtn{height:30px;border-radius:7px;font-size:13px;box-shadow:0 0 0 .5px var(--sep),0 1px 1px rgba(0,0,0,.05)}.xbtn:hover{background:var(--fill)}}
+@media (min-width:900px){.toolbar{height:56px}.side{top:56px;height:calc(100vh - 56px)}.layout{min-height:calc(100vh - 56px)}.tb-brand{font-size:16px}.proj{height:34px;border-radius:9px;margin-top:14px}.proj input{font-size:15px}.xrow{max-width:340px}.xbtn{height:30px;border-radius:7px;font-size:13px;box-shadow:0 0 0 .5px var(--sep),0 1px 1px rgba(0,0,0,.05)}@media (hover:hover) and (pointer:fine){.xbtn:hover{background:var(--fill)}}}
 .tb-brand{align-self:center;line-height:1;height:38px;display:flex;align-items:flex-end;padding-bottom:1px}
 .brand{align-items:flex-end;line-height:1}
 .brand img{margin-bottom:-1px}
@@ -390,7 +390,7 @@ body::before{background:var(--topbar)}
 .pill-select select{background:var(--top-chip);color:var(--top-fg);box-shadow:none;border-radius:2px;font:600 12px var(--font);letter-spacing:.12em;text-transform:uppercase}
 .pill-select svg{color:var(--top-fg)}
 .tb-btn{background:var(--top-chip);color:var(--top-fg);box-shadow:none;border-radius:2px;font:600 11px var(--font);letter-spacing:.12em;text-transform:uppercase;height:30px;padding:0 13px}
-.tb-btn:hover{background:var(--fill)}
+@media (hover:hover) and (pointer:fine){.tb-btn:hover{background:var(--fill)}}
 .tb-btn.primary{background:var(--tint);color:var(--on-tint)}
 /* Eroeffnung: hell, Anton-Titel, Playfair-Leittext */
 .hero{background:var(--bg);padding-top:30px;padding-bottom:34px}
@@ -410,7 +410,7 @@ body::before{background:var(--topbar)}
 .hstats{background:transparent;border-radius:0;border-top:1px solid rgba(245,245,243,.12);border-bottom:1px solid rgba(245,245,243,.12);padding:0;margin-top:20px}
 .hstats b{font:600 17px var(--font)}
 .xbtn{background:transparent;color:var(--label);box-shadow:inset 0 0 0 1px var(--uline);border-radius:2px;font:600 12px var(--font);letter-spacing:.14em;text-transform:uppercase}
-.xbtn:hover{background:var(--tint);color:var(--on-tint)}
+@media (hover:hover) and (pointer:fine){.xbtn:hover{background:var(--tint);color:var(--on-tint)}}
 /* Abschnitte: Eingaben getoent, Ergebnisse weiss; roemisch gezaehlt */
 .layout{counter-reset:sec}
 .side{background:var(--side);padding-top:34px;padding-bottom:30px}
@@ -497,6 +497,76 @@ body::before{background:var(--topbar)}
 .cur{margin-inline-end:.13em}
 .bbar>div b .cur,.bbar>.grow b .cur{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;overflow:visible}
 @media (max-width:359px){.side .row>.ico{display:none}.side .row{gap:8px}.group-h{letter-spacing:.07em;gap:8px;font-size:11px}.group-h .tools{letter-spacing:0}}
+/* ===== Bedienung und Bewegung (08.12.2026): Verhalten aus dem Honorarnote Lab, Knoepfe nach der Website =====
+   Kurve und Zeiten wie im Honorarnote Lab: Druck 0,08 s, Zustand 0,12 s, Fenster 0,2 s, Blatt von unten 0,24 s.
+   Knopfschrift wie auf der Website: Montserrat halbfett, Versalien, weit gesperrt, 12 px am Computer, 11 px am Handy und Tablet. */
+:root{--ease-out:cubic-bezier(.2,.8,.2,1);--t-press:.08s;--t-state:.12s;--t-modal:.2s;--t-sheet:.24s}
+button,.chip,.trow,.round-btn{-webkit-tap-highlight-color:transparent}
+.tb-btn,.xbtn,.chip,.round-btn,.stepper button,.seg2 button,.trow,.bbar .cta,.lbtn,.opt,.mclose,.btt,#sheetDone{
+  transition:background-color var(--t-state) ease,color var(--t-state) ease,box-shadow var(--t-state) ease,opacity var(--t-state) ease,transform var(--t-press) var(--ease-out)}
+.tb-btn:active,.xbtn:active,.chip:active,.round-btn:active,.stepper button:active,.seg2 button:active,.bbar .cta:active,.lbtn:active,.btt:active,.mclose:active,#sheetDone:active{transform:scale(.97)}
+.trow:active,.opt:active{transform:scale(.99)}
+button:focus-visible,.trow:focus-visible,input:focus-visible{outline:2px solid var(--tint);outline-offset:2px;border-radius:2px}
+.tb-btn,.xbtn,.seg2 button{font-size:11px;letter-spacing:.12em}
+@media (min-width:900px){.tb-btn,.xbtn,.seg2 button{font-size:12px}}
+/* Finger brauchen groessere Flaechen als eine Maus, auch auf dem Tablet im breiten Aufbau (wie im Honorarnote Lab) */
+@media (pointer:coarse) and (max-width:899px){.chip{min-height:44px}.round-btn{width:44px;height:44px}.stepper button{width:44px;height:40px}.xbtn{min-height:46px}.seg2 button{min-height:44px}}
+@media (pointer:coarse) and (min-width:900px){.chip{height:32px}.round-btn{width:32px;height:32px}.stepper button{width:34px;height:30px}.xbtn{height:40px}.seg2 button{min-height:40px}.tb-btn{height:36px}}
+/* Sprache: schlichtes Kuerzel mit Linie darunter wie auf der Website; oeffnet das Auswahlfenster des Honorarnote Lab */
+.lbtn{display:flex;align-items:center;gap:6px;min-height:32px;min-width:44px;justify-content:flex-end;padding:0 2px;background:transparent;border:0;color:var(--top-fg);font:600 11px var(--font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.lbtn .lc{display:flex;align-items:center;gap:6px;padding:2px 0 3px;border-bottom:1px solid currentColor}
+.lbtn svg{width:9px;height:9px;transition:transform var(--t-state) var(--ease-out)}
+.lbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (min-width:900px){.lbtn{font-size:12px}}
+.vsel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
+/* Fenster: Karte in der Mitte, auf dem Handy ein Blatt von unten */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(11,11,11,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;animation:mfade .16s ease-out}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:100%;max-width:400px;background:var(--card);color:var(--label);border-radius:2px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.12);animation:mrise var(--t-modal) var(--ease-out)}
+.mbox .eyebrow{margin:0;font:600 11px var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--label2)}
+.mbox h2{margin:0 44px 8px 0;font:400 22px/1.2 "Playfair Display",Georgia,serif;color:var(--label)}
+.mclose{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:22px;background:transparent;color:var(--label2);cursor:pointer}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) 20px;align-items:center;gap:14px;width:100%;min-height:64px;padding:11px 14px;text-align:start;background:var(--bg);color:var(--label);border:0;box-shadow:inset 0 0 0 1px var(--sep);border-radius:2px;cursor:pointer;font:inherit}
+.opt .tag{display:grid;place-items:center;width:52px;height:34px;box-shadow:inset 0 0 0 1px var(--sep);border-radius:2px;background:var(--card);font:600 12px var(--font);letter-spacing:.1em}
+.opt .t{display:block;font-size:16px;line-height:1.25}
+.opt .s{display:block;margin-top:2px;font-size:12.5px;line-height:1.3;color:var(--label2)}
+.opt svg{opacity:0}
+.opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--label);background:var(--card)}
+.opt[aria-pressed="true"] .tag{background:var(--label);color:var(--card);box-shadow:none}
+.opt[aria-pressed="true"] .t{font-weight:600}
+.opt[aria-pressed="true"] svg{opacity:1}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
+@keyframes mrise{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes msheet{from{transform:translateY(100%)}to{transform:none}}
+@media (max-width:759px){
+  .modal{align-items:flex-end;padding:0}
+  .mbox{max-width:none;padding:28px max(18px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));animation:msheet var(--t-sheet) var(--ease-out)}
+  .mbox::before{content:"";position:absolute;top:9px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--sep)}
+  .opt{min-height:68px}
+}
+/* Kopierfenster (wenn die Zwischenablage gesperrt ist): dasselbe Fenster */
+.sheet{background:rgba(11,11,11,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:mfade .16s ease-out}
+.sheet .box{border-radius:2px;animation:mrise var(--t-modal) var(--ease-out);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+@media (max-width:759px){.sheet{padding:0}.sheet .box{width:100%;max-width:none;padding:28px max(18px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));animation:msheet var(--t-sheet) var(--ease-out)}}
+#sheetDone{border-radius:2px;font:600 12px var(--font);letter-spacing:.12em;text-transform:uppercase}
+/* Meldung: kommt weich, geht schneller */
+.toast{transition:opacity .14s ease,transform .14s var(--ease-out)}
+.toast.show{transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+/* Sprachknopf: 44 px Fingerflaeche auf Touch-Geraeten, die Kopfzeile bleibt gleich hoch */
+@media (pointer:coarse){.lbtn{min-height:44px;margin:-6px 0}}
+/* Nach oben, mit dem Goldring der Website fuer den Fortschritt (nur am Computer; am Handy sitzt dort die Leiste) */
+.btt{position:fixed;right:24px;bottom:24px;z-index:35;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--hero);color:var(--hero-fg);display:none;place-items:center;cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.btt svg.ring{position:absolute;inset:0;width:44px;height:44px;transform:rotate(-90deg)}
+.btt .ring circle{fill:none;stroke-width:2}
+.btt .ring .bg{stroke:rgba(255,255,255,.14)}
+.btt .ring .fg{stroke:var(--gold,#C6A86B);stroke-dasharray:132;stroke-dashoffset:132}
+.btt.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+@media (min-width:900px){.btt{display:grid}}
+@media (prefers-reduced-motion:reduce){
+  .tb-btn:active,.xbtn:active,.chip:active,.round-btn:active,.stepper button:active,.seg2 button:active,.bbar .cta:active,.lbtn:active,.btt:active,.trow:active,.opt:active,.mclose:active,#sheetDone:active{transform:none}
+  .mbox,.sheet .box{animation:mfade .16s ease-out}
+  .toast,.toast.show,.btt,.btt.on{transform:none}
+}
 
 /* Firmenname: beide Woerter semibold (V15, von Oz gewaehlt 05.12.2026) */
 .tb-brand b,.brand,.vfoot b{font-weight:600}
@@ -510,8 +580,9 @@ body::before{background:var(--topbar)}
 <header class="toolbar" id="toolbar">
   <div class="tb-logo"><img src="BOS_Logo.png" alt="BlackOak Solutions"></div>
   <div class="tb-brand"><small data-i="lab"></small><b><span class="w1">BlackOak</span> Solutions</b></div>
-  <div class="pill-select">
-    <select id="lang" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option></select>
+  <button type="button" class="lbtn" id="langBtn" aria-haspopup="dialog" aria-expanded="false"><span class="lc"><span id="langCode">DE</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4 5 6.5 7.5 4"/></svg></span></button>
+  <div class="pill-select vsel" aria-hidden="true">
+    <select id="lang" tabindex="-1" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option></select>
     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4 5 6.5 7.5 4"/></svg>
   </div>
   <button class="tb-btn" id="resetTop" type="button"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5V5H5"/></svg><span data-i="reset"></span></button>
@@ -687,6 +758,16 @@ body::before{background:var(--topbar)}
   <button type="button" class="cta" id="copyBar" aria-label="Kopieren / Copy"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="modal" id="langDlg" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="langH" tabindex="-1">
+    <p class="eyebrow" data-i="langEye"></p>
+    <h2 id="langH" data-i="langTitle"></h2>
+    <button type="button" class="mclose" id="langX" aria-label="Schließen / Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    <button type="button" class="opt" data-l="de" aria-pressed="false"><span class="tag">DE</span><span><span class="t">Deutsch</span><span class="s">German</span></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3L14 5.5"/></svg></button>
+    <button type="button" class="opt" data-l="en" aria-pressed="false"><span class="tag">EN</span><span><span class="t">English</span><span class="s">Englisch</span></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3L14 5.5"/></svg></button>
+  </div>
+</div>
+<button type="button" class="btt" id="btt" aria-label="Nach oben / Back to top"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="21"/><circle class="fg" cx="22" cy="22" r="21"/></svg><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="position:relative"><path d="M7 11.5V2.5M3 6.5l4-4 4 4"/></svg></button>
 <div class="sheet" id="sheet" hidden>
   <div class="box">
     <p data-i="sheetMsg"></p>
@@ -746,7 +827,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     sheetMsg:'Kopieren war hier nicht möglich. Bitte den Text markieren und kopieren.',done:'Fertig',
     years:'Jahre',month1:'Monat',y:'J.',mo:'Mon.',perM2:'pro m²',perM2Mo:'pro m² und Monat',perMo:'pro Monat',perYr:'pro Jahr',at:'bei',total:'gesamt',term:'Laufzeit',
     kRes:'Kaltmiete, die die Wohnung bringen soll',kResRev:'Kaufpreis, den die Miete trägt',noHmz:'Die Kaltmiete liegt nicht über der Rücklage. Es bleibt kein HMZ, aus dem sich ein Kaufpreis ergibt.',
-    hmz:'HMZ',gik:'Gesamtkosten',rent:'Kaltmiete',price:'Kaufpreis',nkL:'Nebenkosten',rlL:'Rücklage',yield:'HMZ eines Jahres in % der Gesamtkosten',yieldS:'HMZ pro Jahr in % der Kosten',kResS:'Soll-Kaltmiete der Wohnung',kResRevS:'Tragbarer Kaufpreis',cAcq:'Anschaffung',cInv:'Gesamtinvestition',cCalc:'Mietkalkulation',xIn:'Eingaben',xTot:'Gesamt für die Wohnung',xNote:'Getönte Felder sind Eingaben und können geändert werden. Alles andere rechnet mit.',
+    hmz:'HMZ',gik:'Gesamtkosten',rent:'Kaltmiete',price:'Kaufpreis',nkL:'Nebenkosten',rlL:'Rücklage',yield:'HMZ eines Jahres in % der Gesamtkosten',yieldS:'HMZ pro Jahr in % der Kosten',kResS:'Soll-Kaltmiete der Wohnung',kResRevS:'Tragbarer Kaufpreis',langEye:'Sprache · Language',langTitle:'Sprache wählen',cAcq:'Anschaffung',cInv:'Gesamtinvestition',cCalc:'Mietkalkulation',xIn:'Eingaben',xTot:'Gesamt für die Wohnung',xNote:'Getönte Felder sind Eingaben und können geändert werden. Alles andere rechnet mit.',
     addrPh:'Adresse der Wohnung',addr:'Adresse',date:'Datum',appInstall:'Als App installieren',appOpen:'App öffnen',pdf:'PDF erstellen',xls:'Excel erstellen',saved:'Datei erstellt',saveFail:'Speichern war nicht möglich',priceS:'Kaufpreis',totH:'Gesamt bei',byTerm:'nach Laufzeit',copied:'Ergebnis kopiert',resetDone:'Zurückgesetzt',app:'BlackOak Wohnungsankauf-Rechner',size:'Größe'
   },en:{
     lab:'Purchase Lab',title:'Apartment Purchase Calculator',sub:'The right price to pay.',
@@ -761,7 +842,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     sheetMsg:'Copying was not possible here. Please select the text and copy it.',done:'Done',
     years:'years',month1:'month',y:'y',mo:'mo',perM2:'per m²',perM2Mo:'per m² per month',perMo:'per month',perYr:'per year',at:'at',total:'total',term:'Term',
     kRes:'Net rent the apartment needs to bring in',kResRev:'Purchase price the rent supports',noHmz:'The net rent is not higher than the reserve fund. No main rent is left to derive a price from.',
-    hmz:'Main rent (HMZ)',gik:'Total cost',rent:'Net rent',price:'Purchase price',nkL:'Purchase costs',rlL:'Reserve fund',yield:'One year of HMZ as % of total cost',yieldS:'HMZ per year, % of cost',kResS:'Net rent the apartment must earn',kResRevS:'Price the rent supports',cAcq:'Acquisition',cInv:'Total investment',cCalc:'Rent calculation',xIn:'Inputs',xTot:'Total for the apartment',xNote:'Shaded cells are inputs and can be changed. Everything else recalculates.',
+    hmz:'Main rent (HMZ)',gik:'Total cost',rent:'Net rent',price:'Purchase price',nkL:'Purchase costs',rlL:'Reserve fund',yield:'One year of HMZ as % of total cost',yieldS:'HMZ per year, % of cost',kResS:'Net rent the apartment must earn',kResRevS:'Price the rent supports',langEye:'Language · Sprache',langTitle:'Choose language',cAcq:'Acquisition',cInv:'Total investment',cCalc:'Rent calculation',xIn:'Inputs',xTot:'Total for the apartment',xNote:'Shaded cells are inputs and can be changed. Everything else recalculates.',
     addrPh:'Property address',addr:'Address',date:'Date',appInstall:'Install as app',appOpen:'Open app',pdf:'Create PDF',xls:'Create Excel',saved:'File created',saveFail:'Could not save the file',priceS:'Price',totH:'Total at',byTerm:'by term',copied:'Result copied',resetDone:'Reset',app:'BlackOak Apartment Purchase Calculator',size:'Size'
   }};
   var DEF={mode:'fwd',lang:'de',addr:'',kpt:270000,kp:4500,kalt:16,area:60,nk:13,rl:1.12,n:300,touched:false};
@@ -800,7 +881,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
     $('ch-'+k).innerHTML=C[k].chips.map(function(v){return '<button type="button" class="chip" data-k="'+k+'" data-v="'+v+'" aria-pressed="false">'+C[k].chip(v)+'</button>';}).join('');
   });}
   function applyLang(){
-    setLoc();document.documentElement.lang=S.lang;document.title=t('app');$('lang').value=S.lang;
+    setLoc();document.documentElement.lang=S.lang;document.title=t('app');$('lang').value=S.lang;if($('langCode'))$('langCode').textContent=S.lang.toUpperCase();
     Array.prototype.forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=t(e.dataset.i);});
     $('rg-kpt').setAttribute('aria-label',t('kpt'));$('rg-kalt').setAttribute('aria-label',t('kalt'));$('rg-area').setAttribute('aria-label',t('area'));$('rg-n').setAttribute('aria-label',t('gN'));$('copyBar').setAttribute('aria-label',t('copy'));
     $('addr').placeholder=t('addrPh');$('addr').setAttribute('aria-label',t('addrPh'));$('addr').value=S.addr;
@@ -978,6 +1059,23 @@ if(typeof module!=='undefined'&&module.exports)module.exports=BO;
   $('addr').addEventListener('input',function(){S.addr=$('addr').value;render();});
   $('addr').addEventListener('keydown',function(e){if(e.key==='Enter')$('addr').blur();});
   $('lang').addEventListener('change',function(){S.langSet=true;S.lang=$('lang').value==='en'?'en':'de';applyLang();});
+  // Sprachfenster (wie im Honorarnote Lab): Karte am Computer, Blatt von unten am Handy; Esc, Tippen daneben und X schliessen
+  var langLast=null;
+  function langOpen(){langLast=document.activeElement;var d=$('langDlg');[].forEach.call(d.querySelectorAll('.opt'),function(o){o.setAttribute('aria-pressed',String(o.getAttribute('data-l')===S.lang));});
+    d.hidden=false;$('langBtn').setAttribute('aria-expanded','true');var on=d.querySelector('.opt[aria-pressed="true"]');(on||d.querySelector('.mbox')).focus({preventScroll:true});}
+  function langClose(){var d=$('langDlg');if(d.hidden)return;d.hidden=true;$('langBtn').setAttribute('aria-expanded','false');if(langLast&&langLast.focus)langLast.focus({preventScroll:true});}
+  $('langBtn').addEventListener('click',langOpen);
+  $('langX').addEventListener('click',langClose);
+  $('langDlg').addEventListener('click',function(e){if(e.target===$('langDlg'))langClose();var o=e.target.closest('.opt');if(o){var v=o.getAttribute('data-l');if(v!==S.lang){$('lang').value=v;$('lang').dispatchEvent(new Event('change'));}langClose();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){langClose();if(!$('sheet').hidden)$('sheet').hidden=true;}
+    if(e.key==='Tab'&&!$('langDlg').hidden){var f=[].slice.call($('langDlg').querySelectorAll('button'));var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
+  // kurzes Tippgefuehl wie auf der Website, nur bei einem Tipp und nur wo das Geraet es kann
+  document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('.chip,.round-btn,.stepper button,.seg2 button,.trow,.opt,.bbar .cta')){try{if(navigator.vibrate&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))navigator.vibrate(8);}catch(x){}}});
+  // Nach oben mit Goldring (Computer)
+  (function(){var b=$('btt'),fg=b.querySelector('.fg'),C=2*Math.PI*21,q=false;fg.style.strokeDasharray=C;
+    function upd(){q=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight,y=window.scrollY||h.scrollTop,p=max>0?Math.min(1,y/max):0;fg.style.strokeDashoffset=String(C*(1-p));b.classList.toggle('on',y>600);}
+    window.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(upd);}},{passive:true});window.addEventListener('resize',upd);upd();
+    b.addEventListener('click',function(){var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();
 
   var tt;
   function toast(msg){var e=$('toast');e.textContent=msg;e.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show');},1800);}
